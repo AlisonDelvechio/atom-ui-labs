@@ -10,7 +10,9 @@ describe('atom-button', () => {
     expect(page.root).toEqualHtml(`
       <atom-button>
         <mock:shadow-root>
-          <slot></slot>
+          <button class="atom-button primary" type="button">
+            <slot></slot>
+          </button>
         </mock:shadow-root>
       </atom-button>
     `);

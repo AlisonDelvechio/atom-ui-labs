@@ -1,4 +1,9 @@
 [build]
 base = "demo-app-angular"
 publish = "dist/demo-app-angular/browser"
-command = "npm run build"
+# atom-ui/dist is not versioned, so the library is built before the demo.
+command = "npm --prefix ../atom-ui ci && npm --prefix ../atom-ui run build && npm run build"
+
+[build.environment]
+# The site build does not run E2E tests, so it does not need Chrome.
+PUPPETEER_SKIP_DOWNLOAD = "true"
