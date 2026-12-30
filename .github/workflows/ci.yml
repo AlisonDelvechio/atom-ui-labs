@@ -1,0 +1,60 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  library:
+    name: Library build and tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: atom-ui
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: atom-ui/package-lock.json
+      - run: npm ci
+      - run: npm run build
+      - name: Unit and E2E tests
+        run: npm test -- --ci
+
+  demo:
+    name: Angular demo build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      PUPPETEER_SKIP_DOWNLOAD: "true"
+      NG_CLI_ANALYTICS: "false"
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            atom-ui/package-lock.json
+            demo-app-angular/package-lock.json
+      - name: Build library
+        working-directory: atom-ui
+        run: |
+          npm ci
+          npm run build
+      - name: Build demo
+        working-directory: demo-app-angular
+        run: |
+          npm ci
+          npm run build

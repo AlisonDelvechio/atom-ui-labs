@@ -109,7 +109,7 @@ import '@alisondelvechio/atom-ui/atom-button';
 
 No projeto `demo-app-angular`, configure:
 
-- **Build command**: `npm run build`
+- **Build command**: definido em `netlify.toml`, que compila a biblioteca `atom-ui` antes da demo
 - **Publish directory**: `dist/demo-app-angular/browser`
 - Arquivo `_redirects` incluso para SPA
 
