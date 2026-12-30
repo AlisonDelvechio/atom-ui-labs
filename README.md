@@ -2,7 +2,7 @@
 
 **Atom UI** é uma biblioteca de Web Components desenvolvida com [Stencil.js](https://stenciljs.com/) e SCSS, focada em criar componentes modulares, responsivos e reutilizáveis para aplicações Web e Mobile.
 
-Parte do monorepo [`atom-ui-labs`](https://github.com/seu-usuario/atom-ui-labs), o projeto permite integração direta com frameworks como Angular, Vue ou até uso puro com HTML.
+Parte do monorepo [`atom-ui-labs`](https://github.com/AlisonDelvechio/atom-ui-labs), o projeto permite integração direta com frameworks como Angular, Vue ou até uso puro com HTML.
 
 ---
 
@@ -11,7 +11,7 @@ Parte do monorepo [`atom-ui-labs`](https://github.com/seu-usuario/atom-ui-labs),
 Clone o repositório monorepo:
 
 ```bash
-git clone https://github.com/seu-usuario/atom-ui-labs.git
+git clone https://github.com/AlisonDelvechio/atom-ui-labs.git
 cd atom-ui-labs/atom-ui
 ```
 
@@ -73,21 +73,34 @@ Os arquivos serão gerados em `dist/`.
 
 ---
 
-## 🌐 Integração com Angular (exemplo)
+## 🌐 Uso em outro projeto
 
-```ts
-// angular.json
-"scripts": [
-  "node_modules/@webcomponents/webcomponentsjs/webcomponents-bundle.js",
-  "dist/atom-ui/atom-ui.js"
-]
+O pacote se chama `@alisondelvechio/atom-ui` e ainda não está publicado no npm. O nome `atom-ui` no registro público pertence a outra biblioteca, então **não** use `npm install atom-ui`. Por enquanto, gere o arquivo do pacote:
+
+```bash
+cd atom-ui-labs/atom-ui
+npm install
+npm run build
+npm pack
 ```
 
-E registre os componentes no `main.ts`:
+E instale no outro projeto, ajustando o caminho:
+
+```bash
+npm install ../atom-ui-labs/atom-ui/alisondelvechio-atom-ui-0.0.1.tgz
+```
+
+Registre todos os componentes na entrada da aplicação (por exemplo, `main.ts`):
 
 ```ts
-import { defineCustomElements } from 'atom-ui/loader';
+import { defineCustomElements } from '@alisondelvechio/atom-ui/loader';
 defineCustomElements();
+```
+
+Ou importe só o componente que vai usar, que se registra sozinho:
+
+```ts
+import '@alisondelvechio/atom-ui/atom-button';
 ```
 
 ---

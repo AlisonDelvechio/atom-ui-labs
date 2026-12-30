@@ -27,10 +27,10 @@ export class HomeComponent {
   }
 
   // Botao de copiar e colar
-  loaderCode = `import { defineCustomElements } from 'atom-ui/loader';
+  loaderCode = `import { defineCustomElements } from '@alisondelvechio/atom-ui/loader';
   defineCustomElements();`;
 
-  monorepoInstall = `"atom-ui": "file:../atom-ui"`;
+  monorepoInstall = `"@alisondelvechio/atom-ui": "file:../atom-ui"`;
 
   copy(content: string) {
     navigator.clipboard.writeText(content).then(() => {

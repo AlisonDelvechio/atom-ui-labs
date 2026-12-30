@@ -11,7 +11,7 @@ export const config: Config = {
   outputTargets: [
     {
       type: 'dist',
-      esmLoaderPath: 'atom-ui/loader',
+      esmLoaderPath: '../loader',
     },
     {
       type: 'dist-custom-elements',
