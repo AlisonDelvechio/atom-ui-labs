@@ -48,7 +48,7 @@ npm run build</code></pre>
   </div>
 
   <p>
-    O pacote ainda não está publicado no npm. O nome <code>atom-ui</code> no registro público pertence a
+    O pacote se chama <code>&#64;alisondelvechio/atom-ui</code> e ainda não está publicado no npm. O nome <code>atom-ui</code> no registro público pertence a
     outra biblioteca, então não use <code>npm install atom-ui</code>. Para usar em outro projeto,
     gere o arquivo do pacote dentro de <code>atom-ui-labs/atom-ui</code>:
   </p>
@@ -61,15 +61,15 @@ npm run build</code></pre>
     E, na pasta do outro projeto, instale o arquivo gerado, ajustando o caminho:
   </p>
   <div class="code-block">
-    <pre><code>npm install ../atom-ui-labs/atom-ui/atom-ui-0.0.1.tgz</code></pre>
-    <button (click)="copy('npm install ../atom-ui-labs/atom-ui/atom-ui-0.0.1.tgz')">Copiar</button>
+    <pre><code>npm install ../atom-ui-labs/atom-ui/alisondelvechio-atom-ui-0.0.1.tgz</code></pre>
+    <button (click)="copy('npm install ../atom-ui-labs/atom-ui/alisondelvechio-atom-ui-0.0.1.tgz')">Copiar</button>
   </div>
 
   <p>
     Ou, se estiver trabalhando no monorepo com link local:
   </p>
   <div class="code-block">
-    <pre><code>"atom-ui": "file:../atom-ui"</code></pre>
+    <pre><code>"&#64;alisondelvechio/atom-ui": "file:../atom-ui"</code></pre>
     <button (click)="copy(monorepoInstall)">Copiar</button>
   </div>
 
@@ -77,7 +77,7 @@ npm run build</code></pre>
     Após instalar o pacote, importe e inicialize os Web Components no seu <code>main.ts</code>:
   </p>
   <div class="code-block">
-    <pre><code>import {{ '{' }} defineCustomElements {{ '}' }} from 'atom-ui/loader';</code></pre>
+    <pre><code>import {{ '{' }} defineCustomElements {{ '}' }} from '&#64;alisondelvechio/atom-ui/loader';</code></pre>
     <pre><code>defineCustomElements();</code></pre>
     <button (click)="copy(loaderCode)">Copiar</button>
   </div>

@@ -75,7 +75,7 @@ Os arquivos serão gerados em `dist/`.
 
 ## 🌐 Uso em outro projeto
 
-O pacote ainda não está publicado no npm. O nome `atom-ui` no registro público pertence a outra biblioteca, então **não** use `npm install atom-ui`. Por enquanto, gere o arquivo do pacote:
+O pacote se chama `@alisondelvechio/atom-ui` e ainda não está publicado no npm. O nome `atom-ui` no registro público pertence a outra biblioteca, então **não** use `npm install atom-ui`. Por enquanto, gere o arquivo do pacote:
 
 ```bash
 cd atom-ui-labs/atom-ui
@@ -87,20 +87,20 @@ npm pack
 E instale no outro projeto, ajustando o caminho:
 
 ```bash
-npm install ../atom-ui-labs/atom-ui/atom-ui-0.0.1.tgz
+npm install ../atom-ui-labs/atom-ui/alisondelvechio-atom-ui-0.0.1.tgz
 ```
 
 Registre todos os componentes na entrada da aplicação (por exemplo, `main.ts`):
 
 ```ts
-import { defineCustomElements } from 'atom-ui/loader';
+import { defineCustomElements } from '@alisondelvechio/atom-ui/loader';
 defineCustomElements();
 ```
 
 Ou importe só o componente que vai usar, que se registra sozinho:
 
 ```ts
-import 'atom-ui/atom-button';
+import '@alisondelvechio/atom-ui/atom-button';
 ```
 
 ---
