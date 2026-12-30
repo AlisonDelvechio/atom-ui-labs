@@ -1,0 +1,16 @@
+# Dependencies
+node_modules/
+
+# Stencil build output
+dist/
+loader/
+www/
+.stencil/
+
+# Test output
+coverage/
+
+# Logs and system files
+*.log
+.DS_Store
+Thumbs.db
