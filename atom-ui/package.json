@@ -1,7 +1,7 @@
 {
   "name": "atom-ui",
   "version": "0.0.1",
-  "description": "Stencil Component Starter",
+  "description": "Atom UI: Web Components built with Stencil",
   "main": "dist/index.cjs.js",
   "module": "dist/index.js",
   "types": "dist/types/index.d.ts",
@@ -10,26 +10,36 @@
   "unpkg": "dist/atom-ui/atom-ui.esm.js",
   "exports": {
     ".": {
-      "import": "./dist/atom-ui/atom-ui.esm.js",
-      "require": "./dist/atom-ui/atom-ui.cjs.js"
-    },
-    "./my-component": {
-      "import": "./dist/components/my-component.js",
-      "types": "./dist/components/my-component.d.ts"
+      "types": "./dist/types/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs.js"
     },
     "./loader": {
-      "import": "./dist/atom-ui/loader/index.js",
-      "require": "./dist/atom-ui/loader/index.js",
-      "types": "./dist/atom-ui/loader/index.d.ts"
+      "types": "./loader/index.d.ts",
+      "import": "./loader/index.js",
+      "require": "./loader/index.cjs.js"
+    },
+    "./atom-alert": {
+      "types": "./dist/components/atom-alert.d.ts",
+      "import": "./dist/components/atom-alert.js"
+    },
+    "./atom-button": {
+      "types": "./dist/components/atom-button.d.ts",
+      "import": "./dist/components/atom-button.js"
+    },
+    "./menu-accordion": {
+      "types": "./dist/components/menu-accordion.d.ts",
+      "import": "./dist/components/menu-accordion.js"
     }
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/stenciljs/component-starter.git"
+    "url": "git+https://github.com/AlisonDelvechio/atom-ui-labs.git",
+    "directory": "atom-ui"
   },
   "files": [
     "dist/",
-    "loader/" 
+    "loader/"
   ],
   "scripts": {
     "build": "stencil build",
