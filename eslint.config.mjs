@@ -16,6 +16,7 @@ export default defineConfig(
     '**/test-results/',
     'packages/core/src/components.d.ts',
     'packages/vue/generated/',
+    'packages/angular/generated/',
   ]),
   { linterOptions: { reportUnusedDisableDirectives: 'error' } },
   js.configs.recommended,
@@ -41,6 +42,12 @@ export default defineConfig(
     },
   },
   {
+    files: ['packages/angular/**/*.ts'],
+    languageOptions: {
+      parserOptions: { project: './packages/angular/tsconfig.test.json' },
+    },
+  },
+  {
     files: ['packages/tokens/**/*.ts'],
     languageOptions: {
       parserOptions: { project: './packages/tokens/tsconfig.json' },
@@ -50,10 +57,7 @@ export default defineConfig(
     files: ['apps/demo-angular/**/*.ts'],
     languageOptions: {
       parserOptions: {
-        project: [
-          './apps/demo-angular/tsconfig.app.json',
-          './apps/demo-angular/tsconfig.spec.json',
-        ],
+        project: './apps/demo-angular/tsconfig.app.json',
       },
     },
   },

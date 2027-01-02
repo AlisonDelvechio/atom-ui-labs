@@ -43,7 +43,7 @@ As tarefas 2.3 a 2.5 mudam a API pública. Cada uma começa com a lista de mudan
 | 3.2 | Criar o `atom-input` mínimo | Label, erro, `disabled` e `required`; participa de envio, reset e validação de um formulário nativo | ⬜ |
 | 3.3 | Montar um app Vue 3 mínimo em `apps/` | Botão e input com `v-model`, eventos, tipos e troca de tema, cobertos por E2E; `vue-tsc` passa | ⬜ |
 | 3.4 | Validar com o Semana em Jogo | Versão do Vue e navegadores conferidos; pacote de `npm pack` instalado e funcionando; Alison aprova | ⬜ |
-| 3.5 | Gerar `packages/angular` e atualizar a demo para o Angular 22 | Demo usa o wrapper e compila em versão com suporte; não bloqueia a fase 4 | ⬜ |
+| 3.5 | Gerar `packages/angular` e atualizar a demo para o Angular 22 | Demo usa o wrapper e compila em versão com suporte; não bloqueia a fase 4 | ✅ |
 
 **A fase 4 só começa depois de 3.1 a 3.4 concluídas.** A 3.4 depende de acesso ao repositório do Semana em Jogo.
 

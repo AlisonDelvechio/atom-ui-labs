@@ -15,7 +15,7 @@ git clone https://github.com/AlisonDelvechio/atom-ui-labs.git
 cd atom-ui-labs
 ```
 
-Instale as dependências de todos os pacotes. É preciso ter Node 22.13 ou superior e [pnpm](https://pnpm.io/pt/installation):
+Instale as dependências de todos os pacotes. É preciso ter Node 22.22.3 ou superior na linha 22, ou 24.15 ou superior na 24, e [pnpm](https://pnpm.io/pt/installation):
 
 ```bash
 pnpm install
@@ -120,7 +120,7 @@ Ou importe só o componente que vai usar, que se registra sozinho:
 import '@alisondelvechio/atom-ui/atom-button';
 ```
 
-Em aplicativos Vue 3, use os componentes tipados do [`@alisondelvechio/atom-ui-vue`](packages/vue/README.md).
+Em aplicativos Vue 3, use os componentes tipados do [`@alisondelvechio/atom-ui-vue`](packages/vue/README.md). Em aplicativos Angular 22, use o [`@alisondelvechio/atom-ui-angular`](packages/angular/README.md).
 
 ---
 
@@ -140,7 +140,7 @@ O site é a demo em `apps/demo-angular`, e a configuração fica no `netlify.tom
 - Stencil.js
 - SCSS (com `@use`)
 - Web Components (encapsulados com `shadow DOM`)
-- Integração Angular 19
+- Integração com Angular 22 e Vue 3
 
 ---
 

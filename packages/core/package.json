@@ -19,6 +19,10 @@
       "import": "./loader/index.js",
       "require": "./loader/index.cjs.js"
     },
+    "./components": {
+      "types": "./dist/components/index.d.ts",
+      "import": "./dist/components/index.js"
+    },
     "./components/*.js": {
       "types": "./dist/components/*.d.ts",
       "import": "./dist/components/*.js"
@@ -58,6 +62,7 @@
   "devDependencies": {
     "@alisondelvechio/atom-ui-tokens": "workspace:*",
     "@playwright/test": "^1.66.1",
+    "@stencil/angular-output-target": "^1.6.0",
     "@stencil/core": "^4.45.8",
     "@stencil/playwright": "^0.6.2",
     "@stencil/sass": "^3.2.1",
