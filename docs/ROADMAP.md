@@ -39,7 +39,7 @@ As tarefas 2.3 a 2.5 mudam a API pública. Cada uma começa com a lista de mudan
 
 | # | Tarefa | Aceite | Status |
 |---|---|---|---|
-| 3.1 | Gerar `packages/vue` com o output target oficial | Wrapper gerado no build, com tipos; nada editado à mão | ⬜ |
+| 3.1 | Gerar `packages/vue` com o output target oficial | Wrapper gerado no build, com tipos; nada editado à mão | ✅ |
 | 3.2 | Criar o `atom-input` mínimo | Label, erro, `disabled` e `required`; participa de envio, reset e validação de um formulário nativo | ⬜ |
 | 3.3 | Montar um app Vue 3 mínimo em `apps/` | Botão e input com `v-model`, eventos, tipos e troca de tema, cobertos por E2E; `vue-tsc` passa | ⬜ |
 | 3.4 | Validar com o Semana em Jogo | Versão do Vue e navegadores conferidos; pacote de `npm pack` instalado e funcionando; Alison aprova | ⬜ |

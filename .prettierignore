@@ -11,6 +11,7 @@ test-results/
 # Generated
 pnpm-lock.yaml
 packages/core/src/components.d.ts
+packages/vue/generated/
 
 # Markdown is written by hand, and part of each component readme is generated
 *.md

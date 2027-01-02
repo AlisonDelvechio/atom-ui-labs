@@ -15,6 +15,7 @@ export default defineConfig(
     '**/playwright-report/',
     '**/test-results/',
     'packages/core/src/components.d.ts',
+    'packages/vue/generated/',
   ]),
   { linterOptions: { reportUnusedDisableDirectives: 'error' } },
   js.configs.recommended,
@@ -31,6 +32,12 @@ export default defineConfig(
     files: ['packages/core/**/*.{ts,mts,tsx}'],
     languageOptions: {
       parserOptions: { project: './packages/core/tsconfig.check.json' },
+    },
+  },
+  {
+    files: ['packages/vue/**/*.ts'],
+    languageOptions: {
+      parserOptions: { project: './packages/vue/tsconfig.json' },
     },
   },
   {

@@ -120,6 +120,8 @@ Ou importe só o componente que vai usar, que se registra sozinho:
 import '@alisondelvechio/atom-ui/atom-button';
 ```
 
+Em aplicativos Vue 3, use os componentes tipados do [`@alisondelvechio/atom-ui-vue`](packages/vue/README.md).
+
 ---
 
 ## 🌍 Deploy com Netlify

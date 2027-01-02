@@ -51,7 +51,8 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - name: Token tests
         run: pnpm --filter @alisondelvechio/atom-ui-tokens run test
-      - run: pnpm --filter @alisondelvechio/atom-ui run build
+      - name: Build library and Vue package
+        run: pnpm --filter "@alisondelvechio/atom-ui-vue..." run build
       - name: Unit tests
         run: pnpm --filter @alisondelvechio/atom-ui run test:unit
       - name: Install Chromium
