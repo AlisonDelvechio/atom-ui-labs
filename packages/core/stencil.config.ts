@@ -1,3 +1,4 @@
+import { angularOutputTarget } from '@stencil/angular-output-target';
 import { Config } from '@stencil/core';
 import { sass } from '@stencil/sass';
 import { vueOutputTarget } from '@stencil/vue-output-target';
@@ -28,6 +29,15 @@ export const config: Config = {
       includeDefineCustomElements: false,
       includePolyfills: false,
       esModules: true,
+    }),
+    angularOutputTarget({
+      componentCorePackage: '@alisondelvechio/atom-ui',
+      directivesProxyFile: '../angular/generated/index.ts',
+      outputType: 'standalone',
+      // Both are needed for templates to have their bindings checked and to
+      // accept the bare attribute form, as in <menu-accordion expanded>.
+      inlineProperties: true,
+      booleanAttributes: true,
     }),
     {
       type: 'docs-readme',

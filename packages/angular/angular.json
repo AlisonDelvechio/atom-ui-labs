@@ -1,0 +1,25 @@
+{
+  "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
+  "version": 1,
+  "projects": {
+    "atom-ui-angular": {
+      "projectType": "library",
+      "root": "",
+      "sourceRoot": "generated",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:library",
+          "options": {
+            "outputPath": "dist",
+            "tsConfig": "tsconfig.json",
+            "compilationMode": "partial",
+            "allowedNonPeerDependencies": ["^@alisondelvechio/atom-ui$"]
+          }
+        }
+      }
+    }
+  },
+  "cli": {
+    "analytics": false
+  }
+}
