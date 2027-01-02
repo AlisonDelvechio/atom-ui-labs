@@ -1,9 +1,14 @@
 [build]
-base = "demo-app-angular"
+base = "apps/demo-angular"
 publish = "dist/demo-app-angular/browser"
-# atom-ui/dist is not versioned, so the library is built before the demo.
-command = "npm --prefix ../atom-ui ci && npm --prefix ../atom-ui run build && npm run build"
+# The trailing "..." also builds the workspace packages the demo depends on.
+command = "pnpm --filter 'demo-app-angular...' run build"
+# By default Netlify only checks the base directory, so library changes would not
+# update the site. Exit code 0 skips the build. Both refs are equal when there is
+# no cached build, and then the site must be built.
+ignore = "test \"$CACHED_COMMIT_REF\" != \"$COMMIT_REF\" && git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- . ../../packages ../../package.json ../../pnpm-lock.yaml ../../pnpm-workspace.yaml ../../netlify.toml"
 
 [build.environment]
+NODE_VERSION = "22"
 # The site build does not run E2E tests, so it does not need Chrome.
 PUPPETEER_SKIP_DOWNLOAD = "true"

@@ -11,7 +11,7 @@
   },
   "private": true,
   "dependencies": {
-    "@alisondelvechio/atom-ui": "file:../atom-ui",
+    "@alisondelvechio/atom-ui": "workspace:*",
     "@angular/animations": "^19.2.14",
     "@angular/cdk": "^19.2.19",
     "@angular/common": "^19.2.14",

@@ -38,38 +38,38 @@
   </div>
 
   <p>
-    Em seguida, acesse o diretório da biblioteca e instale as dependências:
+    Em seguida, instale as dependências com o <a href="https://pnpm.io/pt/installation">pnpm</a> e compile a biblioteca:
   </p>
   <div class="code-block">
-    <pre><code>cd atom-ui-labs/atom-ui
-npm install
-npm run build</code></pre>
-    <button (click)="copy('cd atom-ui-labs/atom-ui\nnpm install\nnpm run build')">Copiar</button>
+    <pre><code>cd atom-ui-labs
+pnpm install
+pnpm --filter &#64;alisondelvechio/atom-ui run build</code></pre>
+    <button (click)="copy('cd atom-ui-labs\npnpm install\npnpm --filter &#64;alisondelvechio/atom-ui run build')">Copiar</button>
   </div>
 
   <p>
     O pacote se chama <code>&#64;alisondelvechio/atom-ui</code> e ainda não está publicado no npm. O nome <code>atom-ui</code> no registro público pertence a
     outra biblioteca, então não use <code>npm install atom-ui</code>. Para usar em outro projeto,
-    gere o arquivo do pacote dentro de <code>atom-ui-labs/atom-ui</code>:
+    gere o arquivo do pacote dentro de <code>atom-ui-labs/packages/core</code>:
   </p>
   <div class="code-block">
-    <pre><code>npm pack</code></pre>
-    <button (click)="copy('npm pack')">Copiar</button>
+    <pre><code>pnpm pack</code></pre>
+    <button (click)="copy('pnpm pack')">Copiar</button>
   </div>
 
   <p>
     E, na pasta do outro projeto, instale o arquivo gerado, ajustando o caminho:
   </p>
   <div class="code-block">
-    <pre><code>npm install ../atom-ui-labs/atom-ui/alisondelvechio-atom-ui-0.0.1.tgz</code></pre>
-    <button (click)="copy('npm install ../atom-ui-labs/atom-ui/alisondelvechio-atom-ui-0.0.1.tgz')">Copiar</button>
+    <pre><code>npm install ../atom-ui-labs/packages/core/alisondelvechio-atom-ui-0.0.1.tgz</code></pre>
+    <button (click)="copy('npm install ../atom-ui-labs/packages/core/alisondelvechio-atom-ui-0.0.1.tgz')">Copiar</button>
   </div>
 
   <p>
     Ou, se estiver trabalhando no monorepo com link local:
   </p>
   <div class="code-block">
-    <pre><code>"&#64;alisondelvechio/atom-ui": "file:../atom-ui"</code></pre>
+    <pre><code>"&#64;alisondelvechio/atom-ui": "workspace:*"</code></pre>
     <button (click)="copy(monorepoInstall)">Copiar</button>
   </div>
 

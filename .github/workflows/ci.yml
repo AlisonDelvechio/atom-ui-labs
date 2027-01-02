@@ -17,20 +17,18 @@ jobs:
     name: Library build and tests
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    defaults:
-      run:
-        working-directory: atom-ui
     steps:
       - uses: actions/checkout@v7
+      # Reads the pnpm version from "packageManager" in package.json.
+      - uses: pnpm/action-setup@v6
       - uses: actions/setup-node@v7
         with:
           node-version: 22
-          cache: npm
-          cache-dependency-path: atom-ui/package-lock.json
-      - run: npm ci
-      - run: npm run build
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @alisondelvechio/atom-ui run build
       - name: Unit and E2E tests
-        run: npm test -- --ci
+        run: pnpm test --ci
 
   demo:
     name: Angular demo build
@@ -41,20 +39,12 @@ jobs:
       NG_CLI_ANALYTICS: "false"
     steps:
       - uses: actions/checkout@v7
+      # Reads the pnpm version from "packageManager" in package.json.
+      - uses: pnpm/action-setup@v6
       - uses: actions/setup-node@v7
         with:
           node-version: 22
-          cache: npm
-          cache-dependency-path: |
-            atom-ui/package-lock.json
-            demo-app-angular/package-lock.json
-      - name: Build library
-        working-directory: atom-ui
-        run: |
-          npm ci
-          npm run build
-      - name: Build demo
-        working-directory: demo-app-angular
-        run: |
-          npm ci
-          npm run build
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Build library and demo
+        run: pnpm --filter "demo-app-angular..." run build
