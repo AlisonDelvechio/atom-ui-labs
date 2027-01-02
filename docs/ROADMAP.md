@@ -28,7 +28,7 @@ Nenhuma mudança visual ou de API. Os componentes e testes atuais continuam func
 | # | Tarefa | Aceite | Status |
 |---|---|---|---|
 | 2.1 | Criar `packages/tokens` com cor, espaçamento, tipografia, raio, sombra e movimento | JSON gera CSS e tipos; nomes documentados | ✅ |
-| 2.2 | Criar os temas claro e escuro | Segue o sistema; `data-theme` força um tema; um teste verifica o contraste AA dos pares de cor | ⬜ |
+| 2.2 | Criar os temas claro e escuro | Segue o sistema; `data-theme` força um tema; um teste verifica o contraste AA dos pares de cor | ✅ |
 | 2.3 | Refazer o `atom-button` | Usa tokens; envia e reseta formulário; `disabled` funciona; foco visível; testes de comportamento | ⬜ |
 | 2.4 | Refazer o `atom-alert` | Usa tokens; papel anunciado; cabe em 360px sem cortar texto; ícones com contraste de 3:1 ou mais; testes de comportamento | ⬜ |
 | 2.5 | Trocar `menu-accordion` por `atom-accordion` | Usa tokens; `aria-expanded` com `true` ou `false`; conteúdo fechado fora do Tab; `expanded` reativo; foco visível; testes de comportamento | ⬜ |
