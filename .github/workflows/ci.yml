@@ -49,7 +49,8 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: pnpm --filter @alisondelvechio/atom-ui run build
+      - name: Build library and Vue package
+        run: pnpm --filter "@alisondelvechio/atom-ui-vue..." run build
       - name: Unit tests
         run: pnpm --filter @alisondelvechio/atom-ui run test:unit
       - name: Install Chromium
