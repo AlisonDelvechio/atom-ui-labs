@@ -1,11 +1,10 @@
-import { newE2EPage } from '@stencil/core/testing';
+import { expect } from '@playwright/test';
+import { test } from '@stencil/playwright';
 
-describe('atom-alert', () => {
-  it('renders', async () => {
-    const page = await newE2EPage();
+test.describe('atom-alert', () => {
+  test('renders', async ({ page }) => {
     await page.setContent('<atom-alert></atom-alert>');
 
-    const element = await page.find('atom-alert');
-    expect(element).toHaveClass('hydrated');
+    await expect(page.locator('atom-alert')).toContainClass('hydrated');
   });
 });

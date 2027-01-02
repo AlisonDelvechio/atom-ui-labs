@@ -1,11 +1,10 @@
-import { newE2EPage } from '@stencil/core/testing';
+import { expect } from '@playwright/test';
+import { test } from '@stencil/playwright';
 
-describe('menu-accordion', () => {
-  it('renders', async () => {
-    const page = await newE2EPage();
+test.describe('menu-accordion', () => {
+  test('renders', async ({ page }) => {
     await page.setContent('<menu-accordion></menu-accordion>');
 
-    const element = await page.find('menu-accordion');
-    expect(element).toHaveClass('hydrated');
+    await expect(page.locator('menu-accordion')).toContainClass('hydrated');
   });
 });

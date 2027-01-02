@@ -9,6 +9,8 @@ www/
 
 # Test output
 coverage/
+playwright-report/
+test-results/
 
 # Logs and system files
 *.log

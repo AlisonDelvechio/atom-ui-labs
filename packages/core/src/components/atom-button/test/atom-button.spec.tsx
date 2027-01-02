@@ -1,16 +1,12 @@
-import { newSpecPage } from '@stencil/core/testing';
-import { AtomButton } from '../atom-button';
+import { describe, expect, h, it, render } from '@stencil/vitest';
 
 describe('atom-button', () => {
   it('renders', async () => {
-    const page = await newSpecPage({
-      components: [AtomButton],
-      html: `<atom-button></atom-button>`,
-    });
-    expect(page.root).toEqualHtml(`
-      <atom-button>
+    const { root } = await render(<atom-button></atom-button>);
+    await expect(root).toEqualHtml(`
+      <atom-button class="hydrated">
         <mock:shadow-root>
-          <button class="atom-button primary" type="button">
+          <button type="button" class="atom-button primary">
             <slot></slot>
           </button>
         </mock:shadow-root>
