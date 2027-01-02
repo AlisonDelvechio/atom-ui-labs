@@ -180,19 +180,42 @@ declare namespace LocalJSX {
          */
         "heading"?: string;
     }
+
+    interface AtomAlertAttributes {
+        "device": 'web' | 'mobile';
+        "status": 'success' | 'error' | 'warning' | 'info';
+        "icon": 'check' | 'error' | 'warning' | 'info';
+        "text": string;
+        "textColor": string;
+        "iconColor": string;
+        "strokeColor": string;
+        "hasCloseIcon": boolean;
+        "hasStatusIcon": boolean;
+    }
+    interface AtomButtonAttributes {
+        "label": string;
+        "type": 'button' | 'submit' | 'reset';
+        "variant": 'primary' | 'secondary';
+    }
+    interface MenuAccordionAttributes {
+        "heading": string;
+        "device": 'web' | 'mobile';
+        "expanded": boolean;
+    }
+
     interface IntrinsicElements {
-        "atom-alert": AtomAlert;
-        "atom-button": AtomButton;
-        "menu-accordion": MenuAccordion;
+        "atom-alert": Omit<AtomAlert, keyof AtomAlertAttributes> & { [K in keyof AtomAlert & keyof AtomAlertAttributes]?: AtomAlert[K] } & { [K in keyof AtomAlert & keyof AtomAlertAttributes as `attr:${K}`]?: AtomAlertAttributes[K] } & { [K in keyof AtomAlert & keyof AtomAlertAttributes as `prop:${K}`]?: AtomAlert[K] };
+        "atom-button": Omit<AtomButton, keyof AtomButtonAttributes> & { [K in keyof AtomButton & keyof AtomButtonAttributes]?: AtomButton[K] } & { [K in keyof AtomButton & keyof AtomButtonAttributes as `attr:${K}`]?: AtomButtonAttributes[K] } & { [K in keyof AtomButton & keyof AtomButtonAttributes as `prop:${K}`]?: AtomButton[K] };
+        "menu-accordion": Omit<MenuAccordion, keyof MenuAccordionAttributes> & { [K in keyof MenuAccordion & keyof MenuAccordionAttributes]?: MenuAccordion[K] } & { [K in keyof MenuAccordion & keyof MenuAccordionAttributes as `attr:${K}`]?: MenuAccordionAttributes[K] } & { [K in keyof MenuAccordion & keyof MenuAccordionAttributes as `prop:${K}`]?: MenuAccordion[K] };
     }
 }
 export { LocalJSX as JSX };
 declare module "@stencil/core" {
     export namespace JSX {
         interface IntrinsicElements {
-            "atom-alert": LocalJSX.AtomAlert & JSXBase.HTMLAttributes<HTMLAtomAlertElement>;
-            "atom-button": LocalJSX.AtomButton & JSXBase.HTMLAttributes<HTMLAtomButtonElement>;
-            "menu-accordion": LocalJSX.MenuAccordion & JSXBase.HTMLAttributes<HTMLMenuAccordionElement>;
+            "atom-alert": LocalJSX.IntrinsicElements["atom-alert"] & JSXBase.HTMLAttributes<HTMLAtomAlertElement>;
+            "atom-button": LocalJSX.IntrinsicElements["atom-button"] & JSXBase.HTMLAttributes<HTMLAtomButtonElement>;
+            "menu-accordion": LocalJSX.IntrinsicElements["menu-accordion"] & JSXBase.HTMLAttributes<HTMLMenuAccordionElement>;
         }
     }
 }
