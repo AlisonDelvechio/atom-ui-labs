@@ -73,6 +73,22 @@ Os arquivos da biblioteca são gerados em `packages/core/dist/`.
 
 ---
 
+## 🧪 Testes
+
+Os testes unitários usam Vitest com `@stencil/vitest`, e os E2E usam Playwright. Na primeira vez, baixe o navegador:
+
+```bash
+pnpm --filter @alisondelvechio/atom-ui exec playwright install chromium
+```
+
+Depois, compile a biblioteca e rode tudo:
+
+```bash
+pnpm test
+```
+
+---
+
 ## 🌐 Uso em outro projeto
 
 O pacote se chama `@alisondelvechio/atom-ui` e ainda não está publicado no npm. O nome `atom-ui` no registro público pertence a outra biblioteca, então **não** use `npm install atom-ui`. Por enquanto, gere o arquivo do pacote:
