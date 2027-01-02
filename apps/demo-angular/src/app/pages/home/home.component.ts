@@ -1,15 +1,13 @@
 import { Component } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { FormsModule } from '@angular/forms';
-import { CommonModule } from '@angular/common';
 import { MatIconModule } from '@angular/material/icon';
 
 @Component({
-  standalone: true,
   selector: 'app-home',
   templateUrl: './home.component.html',
   styleUrls: ['./home.component.scss'],
-  imports: [RouterModule, FormsModule, CommonModule, MatIconModule],
+  imports: [RouterModule, FormsModule, MatIconModule],
 })
 export class HomeComponent {
   // Barra de busca
@@ -29,10 +27,31 @@ export class HomeComponent {
   }
 
   // Botao de copiar e colar
-  loaderCode = `import { defineCustomElements } from '@alisondelvechio/atom-ui/loader';
-  defineCustomElements();`;
+  cloneCode = 'git clone https://github.com/AlisonDelvechio/atom-ui-labs.git';
 
-  monorepoInstall = `"@alisondelvechio/atom-ui": "workspace:*"`;
+  buildCode = `cd atom-ui-labs
+pnpm install
+pnpm --filter "@alisondelvechio/atom-ui-angular..." run build`;
+
+  packCode =
+    'pnpm --filter "@alisondelvechio/atom-ui-angular..." exec pnpm pack --pack-destination /tmp';
+
+  installCode =
+    'npm install /tmp/alisondelvechio-atom-ui-0.0.1.tgz /tmp/alisondelvechio-atom-ui-angular-0.0.1.tgz';
+
+  usageCode = `import { Component } from '@angular/core';
+import { AtomButton } from '@alisondelvechio/atom-ui-angular';
+
+@Component({
+  selector: 'app-save',
+  imports: [AtomButton],
+  template: '<atom-button variant="secondary" (atomClick)="save()">Salvar</atom-button>',
+})
+export class SaveComponent {
+  save() {}
+}`;
+
+  monorepoInstall = `"@alisondelvechio/atom-ui-angular": "workspace:*"`;
 
   copy(content: string) {
     navigator.clipboard

@@ -1,13 +1,12 @@
-import { Component, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
+import { Component } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
+import { MenuAccordion } from '@alisondelvechio/atom-ui-angular';
 
 @Component({
-  standalone: true,
   selector: 'app-menu-acordion-doc',
   templateUrl: './menu-accordion-doc.component.html',
   styleUrls: ['./menu-accordion-doc.component.scss'],
-  schemas: [CUSTOM_ELEMENTS_SCHEMA],
-  imports: [MatIconModule],
+  imports: [MatIconModule, MenuAccordion],
 })
 export class MenuAccordionDocComponent {
   handleStencilClick() {

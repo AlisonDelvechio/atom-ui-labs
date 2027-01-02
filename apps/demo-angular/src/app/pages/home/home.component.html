@@ -3,10 +3,12 @@
 <input type="text" placeholder="Buscar componente..." [(ngModel)]="search" class="search" />
 
 <div class="grid">
-  <a *ngFor="let comp of filteredComponents" [routerLink]="comp.path" class="card">
-    <h3>{{ comp.name }}</h3>
-    <p>{{ comp.description }}</p>
-  </a>
+  @for (comp of filteredComponents; track comp.path) {
+    <a [routerLink]="comp.path" class="card">
+      <h3>{{ comp.name }}</h3>
+      <p>{{ comp.description }}</p>
+    </a>
+  }
 </div>
 
 <section class="intro">
@@ -22,65 +24,50 @@
 
   <p>Para começar, você pode clonar ou baixar este projeto via GitHub:</p>
   <div class="code-block">
-    <pre><code>git clone https://github.com/AlisonDelvechio/atom-ui-labs.git</code></pre>
-    <button (click)="copy('git clone https://github.com/AlisonDelvechio/atom-ui-labs.git')">
-      Copiar
-    </button>
+    <pre><code>{{ cloneCode }}</code></pre>
+    <button (click)="copy(cloneCode)">Copiar</button>
   </div>
 
   <p>
     Em seguida, instale as dependências com o <a href="https://pnpm.io/pt/installation">pnpm</a> e
-    compile a biblioteca:
+    compile a biblioteca e o pacote para Angular:
   </p>
   <div class="code-block">
-    <pre><code>cd atom-ui-labs
-pnpm install
-pnpm --filter &#64;alisondelvechio/atom-ui run build</code></pre>
-    <button
-      (click)="
-        copy('cd atom-ui-labs\npnpm install\npnpm --filter &#64;alisondelvechio/atom-ui run build')
-      "
-    >
-      Copiar
-    </button>
+    <pre><code>{{ buildCode }}</code></pre>
+    <button (click)="copy(buildCode)">Copiar</button>
   </div>
 
   <p>
-    O pacote se chama <code>&#64;alisondelvechio/atom-ui</code> e ainda não está publicado no npm. O
-    nome <code>atom-ui</code> no registro público pertence a outra biblioteca, então não use
-    <code>npm install atom-ui</code>. Para usar em outro projeto, gere o arquivo do pacote dentro de
-    <code>atom-ui-labs/packages/core</code>:
+    Os pacotes ainda não estão publicados no npm. O nome <code>atom-ui</code> no registro público
+    pertence a outra biblioteca, então não use <code>npm install atom-ui</code>. Para usar em outro
+    projeto, gere os arquivos dos dois pacotes:
   </p>
   <div class="code-block">
-    <pre><code>pnpm pack</code></pre>
-    <button (click)="copy('pnpm pack')">Copiar</button>
+    <pre><code>{{ packCode }}</code></pre>
+    <button (click)="copy(packCode)">Copiar</button>
   </div>
 
-  <p>E, na pasta do outro projeto, instale o arquivo gerado, ajustando o caminho:</p>
+  <p>
+    E, na pasta do outro projeto, com Angular 22, instale os dois juntos, porque o pacote para
+    Angular depende da biblioteca:
+  </p>
   <div class="code-block">
-    <pre><code>npm install ../atom-ui-labs/packages/core/alisondelvechio-atom-ui-0.0.1.tgz</code></pre>
-    <button
-      (click)="copy('npm install ../atom-ui-labs/packages/core/alisondelvechio-atom-ui-0.0.1.tgz')"
-    >
-      Copiar
-    </button>
+    <pre><code>{{ installCode }}</code></pre>
+    <button (click)="copy(installCode)">Copiar</button>
   </div>
 
   <p>Ou, se estiver trabalhando no monorepo com link local:</p>
   <div class="code-block">
-    <pre><code>"&#64;alisondelvechio/atom-ui": "workspace:*"</code></pre>
+    <pre><code>{{ monorepoInstall }}</code></pre>
     <button (click)="copy(monorepoInstall)">Copiar</button>
   </div>
 
-  <p>Após instalar o pacote, importe e inicialize os Web Components no seu <code>main.ts</code>:</p>
-  <div class="code-block">
-    <pre><code>import {{ '{' }} defineCustomElements {{ '}' }} from '&#64;alisondelvechio/atom-ui/loader';</code></pre>
-    <pre><code>defineCustomElements();</code></pre>
-    <button (click)="copy(loaderCode)">Copiar</button>
-  </div>
-
   <p>
-    Essa chamada deve ser feita <strong>antes</strong> do <code>bootstrapApplication()</code> para
-    garantir que os componentes estejam registrados no DOM.
+    Depois, importe no seu componente só o que for usar. Cada componente se registra sozinho, sem
+    <code>defineCustomElements()</code> nem <code>CUSTOM_ELEMENTS_SCHEMA</code>:
   </p>
+  <div class="code-block">
+    <pre><code>{{ usageCode }}</code></pre>
+    <button (click)="copy(usageCode)">Copiar</button>
+  </div>
 </section>
