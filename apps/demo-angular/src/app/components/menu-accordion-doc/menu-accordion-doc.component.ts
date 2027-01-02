@@ -7,7 +7,7 @@ import { MatIconModule } from '@angular/material/icon';
   templateUrl: './menu-accordion-doc.component.html',
   styleUrls: ['./menu-accordion-doc.component.scss'],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
-  imports: [MatIconModule,]
+  imports: [MatIconModule],
 })
 export class MenuAccordionDocComponent {
   handleStencilClick() {

@@ -5,5 +5,4 @@ import { defineCustomElements } from '@alisondelvechio/atom-ui/loader';
 
 defineCustomElements();
 
-bootstrapApplication(AppComponent, appConfig)
-  .catch((err) => console.error(err));
+bootstrapApplication(AppComponent, appConfig).catch(err => console.error(err));

@@ -5,8 +5,8 @@ export const config: Config = {
   namespace: 'atom-ui',
   plugins: [
     sass({
-      includePaths: ['src/styles']
-    })
+      includePaths: ['src/styles'],
+    }),
   ],
   outputTargets: [
     {

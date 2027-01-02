@@ -74,9 +74,7 @@ export class AtomAlert {
 
   private renderContent() {
     return (
-      <div class={`content ${this.textColor || ''}`}>
-        {this.text ? this.text : <slot></slot>}
-      </div>
+      <div class={`content ${this.textColor || ''}`}>{this.text ? this.text : <slot></slot>}</div>
     );
   }
 

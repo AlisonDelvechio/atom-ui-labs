@@ -1,0 +1,16 @@
+# Build output
+dist/
+loader/
+www/
+.stencil/
+.angular/
+coverage/
+playwright-report/
+test-results/
+
+# Generated
+pnpm-lock.yaml
+packages/core/src/components.d.ts
+
+# Markdown is written by hand, and part of each component readme is generated
+*.md

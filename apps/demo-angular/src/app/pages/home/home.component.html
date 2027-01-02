@@ -1,18 +1,9 @@
 <h2>Componentes disponíveis</h2>
 
-<input
-  type="text"
-  placeholder="Buscar componente..."
-  [(ngModel)]="search"
-  class="search"
-/>
+<input type="text" placeholder="Buscar componente..." [(ngModel)]="search" class="search" />
 
 <div class="grid">
-  <a
-    *ngFor="let comp of filteredComponents"
-    [routerLink]="comp.path"
-    class="card"
-  >
+  <a *ngFor="let comp of filteredComponents" [routerLink]="comp.path" class="card">
     <h3>{{ comp.name }}</h3>
     <p>{{ comp.description }}</p>
   </a>
@@ -25,57 +16,63 @@
   </h2>
 
   <p>
-    O <code>atom-ui</code> é uma biblioteca de Web Components desenvolvida com Stencil,
-    pensada para ser utilizada de forma agnóstica em qualquer framework, incluindo Angular.
+    O <code>atom-ui</code> é uma biblioteca de Web Components desenvolvida com Stencil, pensada para
+    ser utilizada de forma agnóstica em qualquer framework, incluindo Angular.
   </p>
 
-  <p>
-    Para começar, você pode clonar ou baixar este projeto via GitHub:
-  </p>
+  <p>Para começar, você pode clonar ou baixar este projeto via GitHub:</p>
   <div class="code-block">
     <pre><code>git clone https://github.com/AlisonDelvechio/atom-ui-labs.git</code></pre>
-    <button (click)="copy('git clone https://github.com/AlisonDelvechio/atom-ui-labs.git')">Copiar</button>
+    <button (click)="copy('git clone https://github.com/AlisonDelvechio/atom-ui-labs.git')">
+      Copiar
+    </button>
   </div>
 
   <p>
-    Em seguida, instale as dependências com o <a href="https://pnpm.io/pt/installation">pnpm</a> e compile a biblioteca:
+    Em seguida, instale as dependências com o <a href="https://pnpm.io/pt/installation">pnpm</a> e
+    compile a biblioteca:
   </p>
   <div class="code-block">
     <pre><code>cd atom-ui-labs
 pnpm install
 pnpm --filter &#64;alisondelvechio/atom-ui run build</code></pre>
-    <button (click)="copy('cd atom-ui-labs\npnpm install\npnpm --filter &#64;alisondelvechio/atom-ui run build')">Copiar</button>
+    <button
+      (click)="
+        copy('cd atom-ui-labs\npnpm install\npnpm --filter &#64;alisondelvechio/atom-ui run build')
+      "
+    >
+      Copiar
+    </button>
   </div>
 
   <p>
-    O pacote se chama <code>&#64;alisondelvechio/atom-ui</code> e ainda não está publicado no npm. O nome <code>atom-ui</code> no registro público pertence a
-    outra biblioteca, então não use <code>npm install atom-ui</code>. Para usar em outro projeto,
-    gere o arquivo do pacote dentro de <code>atom-ui-labs/packages/core</code>:
+    O pacote se chama <code>&#64;alisondelvechio/atom-ui</code> e ainda não está publicado no npm. O
+    nome <code>atom-ui</code> no registro público pertence a outra biblioteca, então não use
+    <code>npm install atom-ui</code>. Para usar em outro projeto, gere o arquivo do pacote dentro de
+    <code>atom-ui-labs/packages/core</code>:
   </p>
   <div class="code-block">
     <pre><code>pnpm pack</code></pre>
     <button (click)="copy('pnpm pack')">Copiar</button>
   </div>
 
-  <p>
-    E, na pasta do outro projeto, instale o arquivo gerado, ajustando o caminho:
-  </p>
+  <p>E, na pasta do outro projeto, instale o arquivo gerado, ajustando o caminho:</p>
   <div class="code-block">
     <pre><code>npm install ../atom-ui-labs/packages/core/alisondelvechio-atom-ui-0.0.1.tgz</code></pre>
-    <button (click)="copy('npm install ../atom-ui-labs/packages/core/alisondelvechio-atom-ui-0.0.1.tgz')">Copiar</button>
+    <button
+      (click)="copy('npm install ../atom-ui-labs/packages/core/alisondelvechio-atom-ui-0.0.1.tgz')"
+    >
+      Copiar
+    </button>
   </div>
 
-  <p>
-    Ou, se estiver trabalhando no monorepo com link local:
-  </p>
+  <p>Ou, se estiver trabalhando no monorepo com link local:</p>
   <div class="code-block">
     <pre><code>"&#64;alisondelvechio/atom-ui": "workspace:*"</code></pre>
     <button (click)="copy(monorepoInstall)">Copiar</button>
   </div>
 
-  <p>
-    Após instalar o pacote, importe e inicialize os Web Components no seu <code>main.ts</code>:
-  </p>
+  <p>Após instalar o pacote, importe e inicialize os Web Components no seu <code>main.ts</code>:</p>
   <div class="code-block">
     <pre><code>import {{ '{' }} defineCustomElements {{ '}' }} from '&#64;alisondelvechio/atom-ui/loader';</code></pre>
     <pre><code>defineCustomElements();</code></pre>
@@ -83,7 +80,7 @@ pnpm --filter &#64;alisondelvechio/atom-ui run build</code></pre>
   </div>
 
   <p>
-    Essa chamada deve ser feita <strong>antes</strong> do <code>bootstrapApplication()</code> para garantir que
-    os componentes estejam registrados no DOM.
+    Essa chamada deve ser feita <strong>antes</strong> do <code>bootstrapApplication()</code> para
+    garantir que os componentes estejam registrados no DOM.
   </p>
 </section>

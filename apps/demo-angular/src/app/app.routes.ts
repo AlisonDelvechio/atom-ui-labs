@@ -8,5 +8,5 @@ export const routes: Route[] = [
   { path: '', component: HomeComponent },
   { path: 'button', component: ButtonDocComponent },
   { path: 'alert', component: AlertDocComponent },
-  { path: 'menu-accordion', component: MenuAccordionDocComponent }
+  { path: 'menu-accordion', component: MenuAccordionDocComponent },
 ];

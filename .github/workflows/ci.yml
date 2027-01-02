@@ -39,7 +39,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
-      NG_CLI_ANALYTICS: "false"
+      NG_CLI_ANALYTICS: 'false'
     steps:
       - uses: actions/checkout@v7
       # Reads the pnpm version from "packageManager" in package.json.
