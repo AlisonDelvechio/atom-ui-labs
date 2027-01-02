@@ -48,6 +48,7 @@
     "test:unit": "vitest run",
     "test:e2e": "playwright test",
     "test:watch": "stencil-test --watch",
+    "typecheck": "tsc -p tsconfig.check.json",
     "generate": "stencil generate"
   },
   "devDependencies": {
@@ -57,6 +58,7 @@
     "@stencil/sass": "^3.2.1",
     "@stencil/vitest": "^1.16.3",
     "@types/node": "^22.13.5",
+    "typescript": "~5.8.3",
     "vitest": "^5.1.2"
   },
   "license": "MIT"
