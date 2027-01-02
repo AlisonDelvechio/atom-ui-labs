@@ -29,8 +29,8 @@ jobs:
       - name: Check formatting
         run: pnpm run format:check
       # The demo imports the compiled library, so its types only exist after the build.
-      - name: Build library
-        run: pnpm --filter @alisondelvechio/atom-ui run build
+      - name: Build packages
+        run: pnpm --filter "./packages/*" run build
       - name: Lint
         run: pnpm run lint
       - name: Check types
@@ -49,6 +49,8 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      - name: Token tests
+        run: pnpm --filter @alisondelvechio/atom-ui-tokens run test
       - name: Build library and Vue package
         run: pnpm --filter "@alisondelvechio/atom-ui-vue..." run build
       - name: Unit tests
