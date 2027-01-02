@@ -11,7 +11,7 @@ Monorepo com pnpm workspaces: a biblioteca fica em `packages/core` e a demo em `
 | `pnpm install` | Instala as dependências de todos os pacotes |
 | `pnpm build` | Compila a biblioteca e depois a demo; `dist/` e `loader/` não são versionados |
 | `pnpm start` | Servidor de desenvolvimento da biblioteca |
-| `pnpm start:demo` | Servidor da demo; exige o build da biblioteca antes |
+| `pnpm start:demo` | Servidor da demo; exige `pnpm build` antes, e de novo depois de `pnpm test` ou `pnpm start`, que trocam `dist/` por uma versão de desenvolvimento |
 | `pnpm test` | Testes unitários e E2E da biblioteca |
 | `pnpm --filter <pacote> run <script>` | Roda um script em um só pacote |
 
