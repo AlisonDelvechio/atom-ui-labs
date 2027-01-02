@@ -4,19 +4,20 @@ Design system em Stencil, usado como portfólio e no app Semana em Jogo (Vue 3, 
 
 ## Comandos
 
-Monorepo com pnpm workspaces: a biblioteca fica em `packages/core` e a demo em `apps/demo-angular`. Rode tudo na raiz. Atualize esta seção no mesmo PR que mudar a estrutura.
+Monorepo com pnpm workspaces: a biblioteca fica em `packages/core`, os tokens em `packages/tokens` e a demo em `apps/demo-angular`. Rode tudo na raiz. Atualize esta seção no mesmo PR que mudar a estrutura.
 
 | Comando | O que faz |
 |---|---|
 | `pnpm install` | Instala as dependências de todos os pacotes |
-| `pnpm build` | Compila a biblioteca e depois a demo; `dist/` e `loader/` não são versionados |
+| `pnpm build` | Compila os tokens, a biblioteca e a demo; `dist/` e `loader/` não são versionados |
 | `pnpm start` | Servidor de desenvolvimento da biblioteca |
 | `pnpm start:demo` | Servidor da demo; exige `pnpm build` antes, e de novo depois de `pnpm start` ou `test:watch`, que trocam `dist/` por uma versão de desenvolvimento |
-| `pnpm test` | Compila a biblioteca e roda os testes unitários (Vitest) e E2E (Playwright) |
+| `pnpm test` | Compila os pacotes e roda os testes unitários (Vitest) e E2E (Playwright) |
+| `pnpm --filter @alisondelvechio/atom-ui-tokens run test` | Gera o CSS e os tipos dos tokens e roda os testes deles |
 | `pnpm --filter @alisondelvechio/atom-ui run test:unit` | Só os unitários (`*.spec.ts`, `*.spec.tsx`), sobre o `dist/` já compilado |
 | `pnpm --filter @alisondelvechio/atom-ui run test:e2e` | Só os E2E (`*.e2e.ts`), sobre o `www/` já compilado |
-| `pnpm lint` | ESLint em todo o repositório, com regras do Stencil; exige a biblioteca compilada. `pnpm lint:fix` corrige o que for automático |
-| `pnpm typecheck` | Confere os tipos da biblioteca, dos testes e das configurações; o build só confere os componentes |
+| `pnpm lint` | ESLint em todo o repositório, com regras do Stencil; exige os pacotes compilados. `pnpm lint:fix` corrige o que for automático |
+| `pnpm typecheck` | Confere os tipos dos pacotes, dos testes e das configurações; o build só confere os componentes |
 | `pnpm format` | Formata com o Prettier; `pnpm format:check` só confere |
 | `pnpm --filter <pacote> run <script>` | Roda um script em um só pacote |
 
