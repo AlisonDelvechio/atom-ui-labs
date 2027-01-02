@@ -1,0 +1,13 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "declaration": true,
+    "noEmit": false,
+    "outDir": "dist",
+    "rootDir": "generated"
+  },
+  // Only what the generated index exports. Wrappers of removed components may
+  // still be in the folder, and would not compile.
+  "include": [],
+  "files": ["generated/index.ts"]
+}

@@ -19,6 +19,10 @@
       "import": "./loader/index.js",
       "require": "./loader/index.cjs.js"
     },
+    "./components/*.js": {
+      "types": "./dist/components/*.d.ts",
+      "import": "./dist/components/*.js"
+    },
     "./atom-alert": {
       "types": "./dist/components/atom-alert.d.ts",
       "import": "./dist/components/atom-alert.js"
@@ -57,6 +61,7 @@
     "@stencil/playwright": "^0.6.2",
     "@stencil/sass": "^3.2.1",
     "@stencil/vitest": "^1.16.3",
+    "@stencil/vue-output-target": "^0.15.2",
     "@types/node": "^22.13.5",
     "typescript": "~5.8.3",
     "vitest": "^5.1.2"

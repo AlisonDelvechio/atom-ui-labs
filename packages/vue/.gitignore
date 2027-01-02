@@ -1,0 +1,5 @@
+# Written by the build of packages/core
+generated/
+
+# Compiled package
+dist/
