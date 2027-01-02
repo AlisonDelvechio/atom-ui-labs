@@ -34,6 +34,12 @@ export default defineConfig(
     },
   },
   {
+    files: ['packages/tokens/**/*.ts'],
+    languageOptions: {
+      parserOptions: { project: './packages/tokens/tsconfig.json' },
+    },
+  },
+  {
     files: ['apps/demo-angular/**/*.ts'],
     languageOptions: {
       parserOptions: {

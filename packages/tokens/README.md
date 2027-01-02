@@ -1,0 +1,186 @@
+# Atom UI Tokens
+
+Cores, espaçamentos, tipografia, raios, sombras e movimento do Atom UI. Os valores ficam em `src/*.json`, no padrão [DTCG](https://www.designtokens.org/tr/2025.10/format/), e o [Style Dictionary](https://styledictionary.com/) gera:
+
+- `dist/tokens.css`: as CSS custom properties, em `:root`
+- `dist/index.js` e `dist/index.d.ts`: nomes e valores para JavaScript, com tipos
+
+## Uso
+
+O pacote ainda não está publicado no npm. Importe o CSS uma vez, na entrada da aplicação:
+
+```ts
+import '@alisondelvechio/atom-ui-tokens/tokens.css';
+```
+
+```css
+.card {
+  padding: var(--atom-space-4);
+  border-radius: var(--atom-radius-md);
+}
+```
+
+As custom properties atravessam o Shadow DOM, então os componentes também as enxergam.
+
+O tipo `AtomToken` aceita só nomes que existem:
+
+```ts
+import { tokens, type AtomToken } from '@alisondelvechio/atom-ui-tokens';
+
+const gap: AtomToken = '--atom-space-4';
+tokens[gap]; // '1rem'
+```
+
+`tokens` traz o valor padrão. Para acompanhar uma personalização feita no CSS, use `var(--atom-*)`.
+
+## Nomes
+
+O formato é `--atom-<categoria>-<variação>`, em inglês e minúsculas.
+
+- **Cor:** família e tom, de 50 (mais claro) a 950 (mais escuro). São cores de base, sem função definida. Os nomes por função, como fundo e texto, chegam com os temas, na tarefa 2.2.
+- **Espaço:** o número vezes 0,25rem. `--atom-space-4` é 1rem.
+- **Demais escalas:** `xs` a `3xl`, ou uma palavra que descreve o uso.
+
+## Como mudar um token
+
+Edite o JSON em `src/`, atualize a tabela abaixo e rode, na raiz:
+
+```bash
+pnpm --filter @alisondelvechio/atom-ui-tokens run test
+```
+
+O teste falha se a tabela e os valores gerados divergirem. Em cores, `components` vai de 0 a 1 e `hex` repete a mesma cor; o teste também confere se os dois batem. Renomear ou remover um token quebra quem o usa.
+
+## Referência
+
+### Cor
+
+| Token | Valor |
+|---|---|
+| `--atom-color-white` | `#ffffff` |
+| `--atom-color-black` | `#000000` |
+| `--atom-color-gray-50` | `#f9fafb` |
+| `--atom-color-gray-100` | `#f3f4f6` |
+| `--atom-color-gray-200` | `#e5e7eb` |
+| `--atom-color-gray-300` | `#d1d5db` |
+| `--atom-color-gray-400` | `#9ca3af` |
+| `--atom-color-gray-500` | `#6b7280` |
+| `--atom-color-gray-600` | `#4b5563` |
+| `--atom-color-gray-700` | `#374151` |
+| `--atom-color-gray-800` | `#1f2937` |
+| `--atom-color-gray-900` | `#111827` |
+| `--atom-color-gray-950` | `#030712` |
+| `--atom-color-blue-50` | `#eff6ff` |
+| `--atom-color-blue-100` | `#dbeafe` |
+| `--atom-color-blue-200` | `#bfdbfe` |
+| `--atom-color-blue-300` | `#93c5fd` |
+| `--atom-color-blue-400` | `#60a5fa` |
+| `--atom-color-blue-500` | `#3b82f6` |
+| `--atom-color-blue-600` | `#2563eb` |
+| `--atom-color-blue-700` | `#1d4ed8` |
+| `--atom-color-blue-800` | `#1e40af` |
+| `--atom-color-blue-900` | `#1e3a8a` |
+| `--atom-color-blue-950` | `#172554` |
+| `--atom-color-green-50` | `#f0fdf4` |
+| `--atom-color-green-100` | `#dcfce7` |
+| `--atom-color-green-200` | `#bbf7d0` |
+| `--atom-color-green-300` | `#86efac` |
+| `--atom-color-green-400` | `#4ade80` |
+| `--atom-color-green-500` | `#22c55e` |
+| `--atom-color-green-600` | `#16a34a` |
+| `--atom-color-green-700` | `#15803d` |
+| `--atom-color-green-800` | `#166534` |
+| `--atom-color-green-900` | `#14532d` |
+| `--atom-color-green-950` | `#052e16` |
+| `--atom-color-yellow-50` | `#fefce8` |
+| `--atom-color-yellow-100` | `#fef9c3` |
+| `--atom-color-yellow-200` | `#fef08a` |
+| `--atom-color-yellow-300` | `#fde047` |
+| `--atom-color-yellow-400` | `#facc15` |
+| `--atom-color-yellow-500` | `#eab308` |
+| `--atom-color-yellow-600` | `#ca8a04` |
+| `--atom-color-yellow-700` | `#a16207` |
+| `--atom-color-yellow-800` | `#854d0e` |
+| `--atom-color-yellow-900` | `#713f12` |
+| `--atom-color-yellow-950` | `#422006` |
+| `--atom-color-red-50` | `#fef2f2` |
+| `--atom-color-red-100` | `#fee2e2` |
+| `--atom-color-red-200` | `#fecaca` |
+| `--atom-color-red-300` | `#fca5a5` |
+| `--atom-color-red-400` | `#f87171` |
+| `--atom-color-red-500` | `#ef4444` |
+| `--atom-color-red-600` | `#dc2626` |
+| `--atom-color-red-700` | `#b91c1c` |
+| `--atom-color-red-800` | `#991b1b` |
+| `--atom-color-red-900` | `#7f1d1d` |
+| `--atom-color-red-950` | `#450a0a` |
+
+### Espaço
+
+| Token | Valor |
+|---|---|
+| `--atom-space-0` | `0rem` |
+| `--atom-space-1` | `0.25rem` |
+| `--atom-space-2` | `0.5rem` |
+| `--atom-space-3` | `0.75rem` |
+| `--atom-space-4` | `1rem` |
+| `--atom-space-5` | `1.25rem` |
+| `--atom-space-6` | `1.5rem` |
+| `--atom-space-8` | `2rem` |
+| `--atom-space-10` | `2.5rem` |
+| `--atom-space-12` | `3rem` |
+| `--atom-space-16` | `4rem` |
+
+### Tipografia
+
+| Token | Valor |
+|---|---|
+| `--atom-font-family-base` | `system-ui, sans-serif` |
+| `--atom-font-size-xs` | `0.75rem` |
+| `--atom-font-size-sm` | `0.875rem` |
+| `--atom-font-size-md` | `1rem` |
+| `--atom-font-size-lg` | `1.125rem` |
+| `--atom-font-size-xl` | `1.25rem` |
+| `--atom-font-size-2xl` | `1.5rem` |
+| `--atom-font-size-3xl` | `1.875rem` |
+| `--atom-font-weight-regular` | `400` |
+| `--atom-font-weight-medium` | `500` |
+| `--atom-font-weight-semibold` | `600` |
+| `--atom-font-weight-bold` | `700` |
+| `--atom-line-height-tight` | `1.2` |
+| `--atom-line-height-normal` | `1.5` |
+
+### Raio
+
+| Token | Valor |
+|---|---|
+| `--atom-radius-sm` | `4px` |
+| `--atom-radius-md` | `8px` |
+| `--atom-radius-lg` | `12px` |
+| `--atom-radius-full` | `9999px` |
+
+### Sombra
+
+| Token | Valor |
+|---|---|
+| `--atom-shadow-sm` | `0px 1px 4px 0px rgb(0% 0% 0% / 0.2)` |
+| `--atom-shadow-md` | `0px 4px 16px 0px rgb(0% 0% 0% / 0.2)` |
+| `--atom-shadow-lg` | `0px 8px 32px 0px rgb(0% 0% 0% / 0.2)` |
+
+### Movimento
+
+| Token | Valor |
+|---|---|
+| `--atom-duration-fast` | `0.1s` |
+| `--atom-duration-normal` | `0.2s` |
+| `--atom-duration-slow` | `0.3s` |
+| `--atom-easing-standard` | `cubic-bezier(0.2, 0, 0, 1)` |
+| `--atom-easing-in` | `cubic-bezier(0.4, 0, 1, 1)` |
+| `--atom-easing-out` | `cubic-bezier(0, 0, 0.2, 1)` |
+
+## Fora desta versão
+
+O Style Dictionary ainda não cobre toda a versão 2025.10 do DTCG. Este pacote usa cor, dimensão, duração, família e peso de fonte, número, curva de animação e sombra, conferidos no CSS gerado. Ficaram de fora:
+
+- Tokens compostos de tipografia, borda e transição: use os tokens simples.
+- Arquivos `resolver` do DTCG, para temas: a forma de gerar os temas é assunto da tarefa 2.2.

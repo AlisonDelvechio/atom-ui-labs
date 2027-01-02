@@ -1,0 +1,35 @@
+{
+  "duration": {
+    "$type": "duration",
+    "fast": {
+      "$value": {
+        "value": 100,
+        "unit": "ms"
+      }
+    },
+    "normal": {
+      "$value": {
+        "value": 200,
+        "unit": "ms"
+      }
+    },
+    "slow": {
+      "$value": {
+        "value": 300,
+        "unit": "ms"
+      }
+    }
+  },
+  "easing": {
+    "$type": "cubicBezier",
+    "standard": {
+      "$value": [0.2, 0, 0, 1]
+    },
+    "in": {
+      "$value": [0.4, 0, 1, 1]
+    },
+    "out": {
+      "$value": [0, 0, 0.2, 1]
+    }
+  }
+}

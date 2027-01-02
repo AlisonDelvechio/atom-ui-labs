@@ -1,0 +1,5 @@
+# Dependencies
+node_modules/
+
+# Style Dictionary output
+dist/
