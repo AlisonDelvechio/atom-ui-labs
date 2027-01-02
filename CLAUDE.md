@@ -4,12 +4,12 @@ Design system em Stencil, usado como portfólio e no app Semana em Jogo (Vue 3, 
 
 ## Comandos
 
-Monorepo com pnpm workspaces: a biblioteca fica em `packages/core`, os tokens em `packages/tokens`, o pacote para Vue em `packages/vue` e a demo em `apps/demo-angular`. Rode tudo na raiz. Atualize esta seção no mesmo PR que mudar a estrutura.
+Monorepo com pnpm workspaces: a biblioteca fica em `packages/core`, os tokens em `packages/tokens`, o pacote para Vue em `packages/vue`, o para Angular em `packages/angular` e a demo em `apps/demo-angular`. Rode tudo na raiz. Atualize esta seção no mesmo PR que mudar a estrutura.
 
 | Comando | O que faz |
 |---|---|
 | `pnpm install` | Instala as dependências de todos os pacotes |
-| `pnpm build` | Compila os tokens, a biblioteca, o pacote Vue e a demo; `dist/`, `loader/` e `packages/vue/generated/` não são versionados |
+| `pnpm build` | Compila os tokens, a biblioteca, os pacotes Vue e Angular e a demo; `dist/`, `loader/` e as pastas `generated/` não são versionados |
 | `pnpm start` | Servidor de desenvolvimento da biblioteca |
 | `pnpm start:demo` | Servidor da demo; exige `pnpm build` antes, e de novo depois de `pnpm start` ou `test:watch`, que trocam `dist/` por uma versão de desenvolvimento |
 | `pnpm test` | Compila os pacotes e roda os testes unitários (Vitest) e E2E (Playwright) |
