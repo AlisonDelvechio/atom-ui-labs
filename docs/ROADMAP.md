@@ -20,7 +20,7 @@ Nenhuma mudança visual ou de API. Os componentes e testes atuais continuam func
 |---|---|---|---|
 | 1.1 | Migrar para pnpm workspaces: `atom-ui/` vira `packages/core` e `demo-app-angular/` vira `apps/demo-angular` | Um `pnpm install` na raiz; build e os 10 testes passam; CI e Netlify ajustados no mesmo PR; prévia do Netlify abre | ✅ |
 | 1.2 | Atualizar o Stencil para a 4.45 | Build, testes e demo passam sem mudar a API | ✅ |
-| 1.3 | Migrar os testes para `@stencil/vitest` e Playwright | Cada verificação atual tem equivalente; Jest e Puppeteer removidos; CI roda os dois | ⬜ |
+| 1.3 | Migrar os testes para `@stencil/vitest` e Playwright | Cada verificação atual tem equivalente; Jest e Puppeteer removidos; CI roda os dois | ✅ |
 | 1.4 | Ligar TypeScript strict, ESLint e Prettier | Sem erros nos três; CI falha se algum quebrar; dependências novas justificadas no PR | ⬜ |
 
 ## Fase 2: tokens e temas

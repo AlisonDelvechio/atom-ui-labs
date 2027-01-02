@@ -11,11 +11,15 @@ Monorepo com pnpm workspaces: a biblioteca fica em `packages/core` e a demo em `
 | `pnpm install` | Instala as dependências de todos os pacotes |
 | `pnpm build` | Compila a biblioteca e depois a demo; `dist/` e `loader/` não são versionados |
 | `pnpm start` | Servidor de desenvolvimento da biblioteca |
-| `pnpm start:demo` | Servidor da demo; exige `pnpm build` antes, e de novo depois de `pnpm test` ou `pnpm start`, que trocam `dist/` por uma versão de desenvolvimento |
-| `pnpm test` | Testes unitários e E2E da biblioteca |
+| `pnpm start:demo` | Servidor da demo; exige `pnpm build` antes, e de novo depois de `pnpm start` ou `test:watch`, que trocam `dist/` por uma versão de desenvolvimento |
+| `pnpm test` | Compila a biblioteca e roda os testes unitários (Vitest) e E2E (Playwright) |
+| `pnpm --filter @alisondelvechio/atom-ui run test:unit` | Só os unitários (`*.spec.ts`, `*.spec.tsx`), sobre o `dist/` já compilado |
+| `pnpm --filter @alisondelvechio/atom-ui run test:e2e` | Só os E2E (`*.e2e.ts`), sobre o `www/` já compilado |
 | `pnpm --filter <pacote> run <script>` | Roda um script em um só pacote |
 
 Não use `npm install`: o único lockfile é o `pnpm-lock.yaml`. Dependência com script de instalação precisa ser liberada ou recusada em `allowBuilds`, no `pnpm-workspace.yaml`.
+
+Os testes usam o build, não o código-fonte: depois de mudar um componente, compile antes de `test:unit` ou `test:e2e`. Os E2E precisam do Chromium, instalado uma vez com `pnpm --filter @alisondelvechio/atom-ui exec playwright install chromium`.
 
 Ainda não há lint (tarefa 1.4). Node 22 no CI.
 

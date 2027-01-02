@@ -27,15 +27,18 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm --filter @alisondelvechio/atom-ui run build
-      - name: Unit and E2E tests
-        run: pnpm test --ci
+      - name: Unit tests
+        run: pnpm --filter @alisondelvechio/atom-ui run test:unit
+      - name: Install Chromium
+        run: pnpm --filter @alisondelvechio/atom-ui exec playwright install --with-deps --only-shell chromium
+      - name: E2E tests
+        run: pnpm --filter @alisondelvechio/atom-ui run test:e2e
 
   demo:
     name: Angular demo build
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
-      PUPPETEER_SKIP_DOWNLOAD: "true"
       NG_CLI_ANALYTICS: "false"
     steps:
       - uses: actions/checkout@v7

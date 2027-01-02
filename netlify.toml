@@ -10,5 +10,3 @@ ignore = "test \"$CACHED_COMMIT_REF\" != \"$COMMIT_REF\" && git diff --quiet $CA
 
 [build.environment]
 NODE_VERSION = "22"
-# The site build does not run E2E tests, so it does not need Chrome.
-PUPPETEER_SKIP_DOWNLOAD = "true"
