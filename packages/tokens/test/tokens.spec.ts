@@ -21,7 +21,9 @@ function findColors(node: unknown): ColorValue[] {
 
 describe('generated tokens', () => {
   it('writes the same names and values to CSS and JavaScript', () => {
-    expect(pairs(read('dist/tokens.css'), /^ {2}(--[\w-]+): (.+);$/gm)).toEqual(tokens);
+    // The first block has the base tokens. The themes come after it and have their own tests.
+    const [base] = read('dist/tokens.css').split('\n}\n');
+    expect(pairs(base, /^ {2}(--[\w-]+): (.+);$/gm)).toEqual(tokens);
   });
 
   it('converts each kind of DTCG value to valid CSS', () => {
@@ -55,9 +57,9 @@ describe('generated tokens', () => {
 
 describe('token sources', () => {
   it('keeps the hex of each color equal to its components', () => {
-    const colors = readdirSync(new URL('../src', import.meta.url)).flatMap(file =>
-      findColors(JSON.parse(read(`src/${file}`))),
-    );
+    const colors = readdirSync(new URL('../src', import.meta.url))
+      .filter(file => file.endsWith('.json'))
+      .flatMap(file => findColors(JSON.parse(read(`src/${file}`))));
     expect(colors.length).toBeGreaterThan(0);
     for (const { components, hex } of colors) {
       const fromComponents = components.map(value =>
