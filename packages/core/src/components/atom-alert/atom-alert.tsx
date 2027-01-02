@@ -1,20 +1,43 @@
 import { Component, Prop, Event, EventEmitter, h } from '@stencil/core';
 
+/**
+ * @slot - Conteúdo do alerta, exibido quando `text` não é informado
+ */
 @Component({
   tag: 'atom-alert',
   styleUrl: 'atom-alert.scss',
   shadow: true,
 })
 export class AtomAlert {
+  /** Define a largura e a altura do alerta */
   @Prop() device: 'web' | 'mobile' = 'web';
+
+  /** Define as cores de fundo e de borda */
   @Prop() status: 'success' | 'error' | 'warning' | 'info' = 'info';
+
+  /** Ícone exibido antes do conteúdo */
   @Prop() icon: 'check' | 'error' | 'warning' | 'info' = 'info';
+
+  /** Texto do alerta; quando informado, substitui o conteúdo do slot */
   @Prop() text?: string;
+
+  /** Classe de cor do texto, como `text-red-700` */
   @Prop({ attribute: 'textcolor' }) textColor?: string;
+
+  /** Classe de cor dos ícones, como `icon-red-600` */
   @Prop({ attribute: 'iconcolor' }) iconColor?: string;
+
+  /** Classe de cor da borda esquerda, como `stroke-red-200` */
   @Prop({ attribute: 'strokecolor' }) strokeColor?: string;
+
+  /** Exibe o botão de fechar */
   @Prop({ attribute: 'hascloseicon' }) hasCloseIcon: boolean = false;
+
+  /** Exibe o ícone antes do conteúdo */
+  // eslint-disable-next-line stencil/ban-default-true -- public API, to be changed in task 2.4
   @Prop({ attribute: 'hasstatusicon' }) hasStatusIcon: boolean = true;
+
+  /** Evento emitido ao clicar no botão de fechar */
   @Event() atomClick!: EventEmitter<void>;
 
   private handleClick = () => {

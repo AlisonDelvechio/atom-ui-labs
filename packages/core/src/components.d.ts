@@ -8,28 +8,45 @@ import { HTMLStencilElement, JSXBase } from "@stencil/core/internal";
 export namespace Components {
     interface AtomAlert {
         /**
+          * Define a largura e a altura do alerta
           * @default 'web'
          */
         "device": 'web' | 'mobile';
         /**
+          * Exibe o botão de fechar
           * @default false
          */
         "hasCloseIcon": boolean;
         /**
+          * Exibe o ícone antes do conteúdo
           * @default true
          */
         "hasStatusIcon": boolean;
         /**
+          * Ícone exibido antes do conteúdo
           * @default 'info'
          */
         "icon": 'check' | 'error' | 'warning' | 'info';
+        /**
+          * Classe de cor dos ícones, como `icon-red-600`
+         */
         "iconColor"?: string;
         /**
+          * Define as cores de fundo e de borda
           * @default 'info'
          */
         "status": 'success' | 'error' | 'warning' | 'info';
+        /**
+          * Classe de cor da borda esquerda, como `stroke-red-200`
+         */
         "strokeColor"?: string;
+        /**
+          * Texto do alerta; quando informado, substitui o conteúdo do slot
+         */
         "text"?: string;
+        /**
+          * Classe de cor do texto, como `text-red-700`
+         */
         "textColor"?: string;
     }
     interface AtomButton {
@@ -50,14 +67,17 @@ export namespace Components {
     }
     interface MenuAccordion {
         /**
+          * Define a largura e o tamanho do texto
           * @default 'web'
          */
         "device": 'web' | 'mobile';
         /**
+          * Define se o menu começa aberto; mudanças posteriores não têm efeito
           * @default false
          */
         "expanded": boolean;
         /**
+          * Título exibido no cabeçalho
           * @default ''
          */
         "heading": string;
@@ -121,29 +141,49 @@ declare global {
 declare namespace LocalJSX {
     interface AtomAlert {
         /**
+          * Define a largura e a altura do alerta
           * @default 'web'
          */
         "device"?: 'web' | 'mobile';
         /**
+          * Exibe o botão de fechar
           * @default false
          */
         "hasCloseIcon"?: boolean;
         /**
+          * Exibe o ícone antes do conteúdo
           * @default true
          */
         "hasStatusIcon"?: boolean;
         /**
+          * Ícone exibido antes do conteúdo
           * @default 'info'
          */
         "icon"?: 'check' | 'error' | 'warning' | 'info';
+        /**
+          * Classe de cor dos ícones, como `icon-red-600`
+         */
         "iconColor"?: string;
+        /**
+          * Evento emitido ao clicar no botão de fechar
+         */
         "onAtomClick"?: (event: AtomAlertCustomEvent<void>) => void;
         /**
+          * Define as cores de fundo e de borda
           * @default 'info'
          */
         "status"?: 'success' | 'error' | 'warning' | 'info';
+        /**
+          * Classe de cor da borda esquerda, como `stroke-red-200`
+         */
         "strokeColor"?: string;
+        /**
+          * Texto do alerta; quando informado, substitui o conteúdo do slot
+         */
         "text"?: string;
+        /**
+          * Classe de cor do texto, como `text-red-700`
+         */
         "textColor"?: string;
     }
     interface AtomButton {
@@ -168,14 +208,17 @@ declare namespace LocalJSX {
     }
     interface MenuAccordion {
         /**
+          * Define a largura e o tamanho do texto
           * @default 'web'
          */
         "device"?: 'web' | 'mobile';
         /**
+          * Define se o menu começa aberto; mudanças posteriores não têm efeito
           * @default false
          */
         "expanded"?: boolean;
         /**
+          * Título exibido no cabeçalho
           * @default ''
          */
         "heading"?: string;

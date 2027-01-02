@@ -1,5 +1,8 @@
 import { Component, Prop, Event, EventEmitter, h } from '@stencil/core';
 
+/**
+ * @slot - Conteúdo do botão
+ */
 @Component({
   tag: 'atom-button',
   styleUrl: 'atom-button.scss',

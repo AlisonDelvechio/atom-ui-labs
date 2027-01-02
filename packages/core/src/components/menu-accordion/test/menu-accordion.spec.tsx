@@ -3,7 +3,7 @@ import { describe, expect, h, it, render } from '@stencil/vitest';
 describe('menu-accordion', () => {
   it('renders', async () => {
     const { root } = await render(<menu-accordion></menu-accordion>);
-    await expect(root).toEqualHtml(`
+    expect(root).toEqualHtml(`
       <menu-accordion class="hydrated">
         <mock:shadow-root>
           <div class="accordion web">

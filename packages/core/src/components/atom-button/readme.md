@@ -23,9 +23,9 @@
 
 ## Slots
 
-| Slot | Description      |
-| ---- | ---------------- |
-|      | The default slot |
+| Slot | Description       |
+| ---- | ----------------- |
+|      | Conteúdo do botão |
 
 
 ----------------------------------------------

@@ -3,7 +3,7 @@ import { describe, expect, h, it, render } from '@stencil/vitest';
 describe('atom-alert', () => {
   it('renders', async () => {
     const { root } = await render(<atom-alert></atom-alert>);
-    await expect(root).toEqualHtml(`
+    expect(root).toEqualHtml(`
       <atom-alert class="hydrated">
         <mock:shadow-root>
           <div class="alert alert--info">
