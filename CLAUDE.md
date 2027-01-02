@@ -15,13 +15,16 @@ Monorepo com pnpm workspaces: a biblioteca fica em `packages/core` e a demo em `
 | `pnpm test` | Compila a biblioteca e roda os testes unitários (Vitest) e E2E (Playwright) |
 | `pnpm --filter @alisondelvechio/atom-ui run test:unit` | Só os unitários (`*.spec.ts`, `*.spec.tsx`), sobre o `dist/` já compilado |
 | `pnpm --filter @alisondelvechio/atom-ui run test:e2e` | Só os E2E (`*.e2e.ts`), sobre o `www/` já compilado |
+| `pnpm lint` | ESLint em todo o repositório, com regras do Stencil; exige a biblioteca compilada. `pnpm lint:fix` corrige o que for automático |
+| `pnpm typecheck` | Confere os tipos da biblioteca, dos testes e das configurações; o build só confere os componentes |
+| `pnpm format` | Formata com o Prettier; `pnpm format:check` só confere |
 | `pnpm --filter <pacote> run <script>` | Roda um script em um só pacote |
 
 Não use `npm install`: o único lockfile é o `pnpm-lock.yaml`. Dependência com script de instalação precisa ser liberada ou recusada em `allowBuilds`, no `pnpm-workspace.yaml`.
 
 Os testes usam o build, não o código-fonte: depois de mudar um componente, compile antes de `test:unit` ou `test:e2e`. Os E2E precisam do Chromium, instalado uma vez com `pnpm --filter @alisondelvechio/atom-ui exec playwright install chromium`.
 
-Ainda não há lint (tarefa 1.4). Node 22 no CI.
+TypeScript em modo strict. O CI roda formatação, lint, tipos, testes e o build da demo, em Node 22. Exceção a uma regra de lint só na linha, com o motivo no comentário.
 
 ## Forma de trabalho
 

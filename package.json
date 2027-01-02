@@ -11,6 +11,20 @@
     "build": "pnpm -r run build",
     "start": "pnpm --filter @alisondelvechio/atom-ui run start",
     "start:demo": "pnpm --filter demo-app-angular run start",
-    "test": "pnpm --filter @alisondelvechio/atom-ui run test"
+    "test": "pnpm --filter @alisondelvechio/atom-ui run test",
+    "typecheck": "pnpm --filter @alisondelvechio/atom-ui run typecheck",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier . --write",
+    "format:check": "prettier . --check"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@stencil/eslint-plugin": "^1.4.2",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.3.0",
+    "prettier": "^3.10.3",
+    "typescript": "~5.8.3",
+    "typescript-eslint": "^8.79.0"
   }
 }

@@ -7,7 +7,7 @@ import { MatIconModule } from '@angular/material/icon';
   templateUrl: './alert-doc.component.html',
   styleUrls: ['./alert-doc.component.scss'],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
-  imports: [MatIconModule,]
+  imports: [MatIconModule],
 })
 export class AlertDocComponent {
   handleStencilClick() {

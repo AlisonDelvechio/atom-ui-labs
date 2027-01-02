@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { RouterModule } from '@angular/router';
-import { FormsModule } from '@angular/forms'; 
+import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { MatIconModule } from '@angular/material/icon';
 
@@ -17,13 +17,15 @@ export class HomeComponent {
   components = [
     { name: 'Botão', path: '/button', description: 'Botão customizável do sistema' },
     { name: 'Alerta', path: '/alert', description: 'Componente de aviso/feedback visual' },
-    { name: 'Menu Accordion', path: '/menu-accordion', description: 'Componente de aviso/feedback visual' },
+    {
+      name: 'Menu Accordion',
+      path: '/menu-accordion',
+      description: 'Componente de aviso/feedback visual',
+    },
   ];
 
   get filteredComponents() {
-    return this.components.filter(c =>
-      c.name.toLowerCase().includes(this.search.toLowerCase())
-    );
+    return this.components.filter(c => c.name.toLowerCase().includes(this.search.toLowerCase()));
   }
 
   // Botao de copiar e colar
@@ -33,10 +35,13 @@ export class HomeComponent {
   monorepoInstall = `"@alisondelvechio/atom-ui": "workspace:*"`;
 
   copy(content: string) {
-    navigator.clipboard.writeText(content).then(() => {
-      console.log('Copiado com sucesso!');
-    }).catch(() => {
-      console.error('Erro ao copiar');
-    });
+    navigator.clipboard
+      .writeText(content)
+      .then(() => {
+        console.log('Copiado com sucesso!');
+      })
+      .catch(() => {
+        console.error('Erro ao copiar');
+      });
   }
 }

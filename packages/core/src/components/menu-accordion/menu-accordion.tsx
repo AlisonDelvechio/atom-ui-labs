@@ -1,21 +1,31 @@
 import { Component, Prop, State, h } from '@stencil/core';
 
+/**
+ * @slot - Conteúdo exibido quando o menu está aberto
+ */
 @Component({
   tag: 'menu-accordion',
   styleUrl: 'menu-accordion.scss',
   shadow: true,
 })
+// eslint-disable-next-line stencil/required-prefix -- replaced by atom-accordion in task 2.5
 export class MenuAccordion {
+  /** Título exibido no cabeçalho */
   @Prop() heading: string = '';
+
+  /** Define a largura e o tamanho do texto */
   @Prop() device: 'web' | 'mobile' = 'web';
+
+  /** Define se o menu começa aberto; mudanças posteriores não têm efeito */
   @Prop() expanded: boolean = false;
-  @State() isExpanded: boolean;
+
+  @State() isExpanded: boolean = false;
 
   componentWillLoad() {
     this.isExpanded = this.expanded;
   }
 
-  toggleAccordion() {
+  private toggleAccordion() {
     this.isExpanded = !this.isExpanded;
   }
 

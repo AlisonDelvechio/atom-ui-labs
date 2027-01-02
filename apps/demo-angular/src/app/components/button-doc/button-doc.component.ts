@@ -7,8 +7,7 @@ import { MatIconModule } from '@angular/material/icon';
   templateUrl: './button-doc.component.html',
   styleUrls: ['./button-doc.component.scss'],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
-  imports: [MatIconModule,]
-
+  imports: [MatIconModule],
 })
 export class ButtonDocComponent {
   handleStencilClick() {

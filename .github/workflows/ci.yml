@@ -13,6 +13,29 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  quality:
+    name: Format, lint and types
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      # Reads the pnpm version from "packageManager" in package.json.
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Check formatting
+        run: pnpm run format:check
+      # The demo imports the compiled library, so its types only exist after the build.
+      - name: Build library
+        run: pnpm --filter @alisondelvechio/atom-ui run build
+      - name: Lint
+        run: pnpm run lint
+      - name: Check types
+        run: pnpm run typecheck
+
   library:
     name: Library build and tests
     runs-on: ubuntu-latest
@@ -39,7 +62,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
-      NG_CLI_ANALYTICS: "false"
+      NG_CLI_ANALYTICS: 'false'
     steps:
       - uses: actions/checkout@v7
       # Reads the pnpm version from "packageManager" in package.json.
