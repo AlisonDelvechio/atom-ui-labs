@@ -23,20 +23,20 @@ export namespace Components {
           * @default 'info'
          */
         "icon": 'check' | 'error' | 'warning' | 'info';
-        "iconColor": string;
+        "iconColor"?: string;
         /**
           * @default 'info'
          */
         "status": 'success' | 'error' | 'warning' | 'info';
-        "strokeColor": string;
-        "text": string;
-        "textColor": string;
+        "strokeColor"?: string;
+        "text"?: string;
+        "textColor"?: string;
     }
     interface AtomButton {
         /**
           * Texto opcional para acessibilidade
          */
-        "label": string;
+        "label"?: string;
         /**
           * Tipo do botão (button, submit, etc)
           * @default 'button'

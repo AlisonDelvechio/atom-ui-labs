@@ -9,13 +9,13 @@ export class AtomAlert {
   @Prop() device: 'web' | 'mobile' = 'web';
   @Prop() status: 'success' | 'error' | 'warning' | 'info' = 'info';
   @Prop() icon: 'check' | 'error' | 'warning' | 'info' = 'info';
-  @Prop() text: string;
-  @Prop({ attribute: 'textcolor' }) textColor: string;
-  @Prop({ attribute: 'iconcolor' }) iconColor: string;
-  @Prop({ attribute: 'strokecolor' }) strokeColor: string;
+  @Prop() text?: string;
+  @Prop({ attribute: 'textcolor' }) textColor?: string;
+  @Prop({ attribute: 'iconcolor' }) iconColor?: string;
+  @Prop({ attribute: 'strokecolor' }) strokeColor?: string;
   @Prop({ attribute: 'hascloseicon' }) hasCloseIcon: boolean = false;
   @Prop({ attribute: 'hasstatusicon' }) hasStatusIcon: boolean = true;
-  @Event() atomClick: EventEmitter<void>;
+  @Event() atomClick!: EventEmitter<void>;
 
   private handleClick = () => {
     this.atomClick.emit();
