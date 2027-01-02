@@ -1,0 +1,113 @@
+{
+  "theme": {
+    "light": {
+      "color": {
+        "$type": "color",
+        "background": {
+          "$value": "{color.white}",
+          "$description": "Page background"
+        },
+        "surface": {
+          "$value": "{color.white}",
+          "$description": "Cards, fields and dialogs"
+        },
+        "surface-muted": {
+          "$value": "{color.gray.100}",
+          "$description": "Headers, hovered items and disabled controls"
+        },
+        "text": {
+          "$value": "{color.gray.900}",
+          "$description": "Main text and icons"
+        },
+        "text-muted": {
+          "$value": "{color.gray.600}",
+          "$description": "Help text, placeholders and disabled text"
+        },
+        "border": {
+          "$value": "{color.gray.300}",
+          "$description": "Decorative dividers, too light to outline a control"
+        },
+        "border-strong": {
+          "$value": "{color.gray.500}",
+          "$description": "Outline of controls, such as fields"
+        },
+        "focus-ring": {
+          "$value": "{color.blue.600}",
+          "$description": "Keyboard focus outline"
+        },
+        "primary": {
+          "$value": "{color.blue.600}",
+          "$description": "Main action and selected state"
+        },
+        "primary-hover": {
+          "$value": "{color.blue.700}",
+          "$description": "Main action on hover"
+        },
+        "on-primary": {
+          "$value": "{color.white}",
+          "$description": "Text and icons over primary and primary-hover"
+        },
+        "secondary": {
+          "$value": "{color.gray.600}",
+          "$description": "Secondary action"
+        },
+        "secondary-hover": {
+          "$value": "{color.gray.700}",
+          "$description": "Secondary action on hover"
+        },
+        "on-secondary": {
+          "$value": "{color.white}",
+          "$description": "Text and icons over secondary and secondary-hover"
+        },
+        "success-surface": {
+          "$value": "{color.green.50}",
+          "$description": "Background of success messages"
+        },
+        "success-text": {
+          "$value": "{color.green.800}",
+          "$description": "Text of success messages"
+        },
+        "success-border": {
+          "$value": "{color.green.700}",
+          "$description": "Outline and icon of success messages"
+        },
+        "error-surface": {
+          "$value": "{color.red.50}",
+          "$description": "Background of error messages"
+        },
+        "error-text": {
+          "$value": "{color.red.800}",
+          "$description": "Text of error messages"
+        },
+        "error-border": {
+          "$value": "{color.red.700}",
+          "$description": "Outline and icon of error messages"
+        },
+        "warning-surface": {
+          "$value": "{color.yellow.50}",
+          "$description": "Background of warning messages"
+        },
+        "warning-text": {
+          "$value": "{color.yellow.800}",
+          "$description": "Text of warning messages"
+        },
+        "warning-border": {
+          "$value": "{color.yellow.700}",
+          "$description": "Outline and icon of warning messages"
+        },
+        "info-surface": {
+          "$value": "{color.blue.50}",
+          "$description": "Background of info messages"
+        },
+        "info-text": {
+          "$value": "{color.blue.800}",
+          "$description": "Text of info messages"
+        },
+        "info-border": {
+          "$value": "{color.blue.700}",
+          "$description": "Outline and icon of info messages"
+        }
+      }
+    }
+  }
+}

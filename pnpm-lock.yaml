@@ -128,6 +128,9 @@ importers:
 
   packages/core:
     devDependencies:
+      '@alisondelvechio/atom-ui-tokens':
+        specifier: workspace:*
+        version: link:../tokens
       '@playwright/test':
         specifier: ^1.66.1
         version: 1.66.1

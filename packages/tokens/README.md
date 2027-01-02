@@ -1,8 +1,8 @@
 # Atom UI Tokens
 
-Cores, espaçamentos, tipografia, raios, sombras e movimento do Atom UI. Os valores ficam em `src/*.json`, no padrão [DTCG](https://www.designtokens.org/tr/2025.10/format/), e o [Style Dictionary](https://styledictionary.com/) gera:
+Cores, espaçamentos, tipografia, raios, sombras e movimento do Atom UI. Os valores ficam em `src/`, no padrão [DTCG](https://www.designtokens.org/tr/2025.10/format/), e o [Style Dictionary](https://styledictionary.com/) gera:
 
-- `dist/tokens.css`: as CSS custom properties, em `:root`
+- `dist/tokens.css`: as CSS custom properties e os temas claro e escuro
 - `dist/index.js` e `dist/index.d.ts`: nomes e valores para JavaScript, com tipos
 
 ## Uso
@@ -15,6 +15,8 @@ import '@alisondelvechio/atom-ui-tokens/tokens.css';
 
 ```css
 .card {
+  color: var(--atom-color-text);
+  background: var(--atom-color-surface);
   padding: var(--atom-space-4);
   border-radius: var(--atom-radius-md);
 }
@@ -22,38 +24,97 @@ import '@alisondelvechio/atom-ui-tokens/tokens.css';
 
 As custom properties atravessam o Shadow DOM, então os componentes também as enxergam.
 
-O tipo `AtomToken` aceita só nomes que existem:
+Os tipos `AtomToken` e `AtomThemeToken`, este para as cores por função, aceitam só nomes que existem:
 
 ```ts
-import { tokens, type AtomToken } from '@alisondelvechio/atom-ui-tokens';
+import { themes, tokens, type AtomToken } from '@alisondelvechio/atom-ui-tokens';
 
 const gap: AtomToken = '--atom-space-4';
 tokens[gap]; // '1rem'
+themes.dark['--atom-color-text']; // '#f9fafb'
 ```
 
-`tokens` traz o valor padrão. Para acompanhar uma personalização feita no CSS, use `var(--atom-*)`.
+`tokens` e `themes` trazem os valores padrão. Para acompanhar uma personalização feita no CSS, use `var(--atom-*)`.
+
+## Temas
+
+O tema segue o sistema. Para forçar um deles, use `data-theme` no `<html>`; para voltar a seguir o sistema, remova o atributo:
+
+```html
+<html data-theme="dark"></html>
+```
+
+- **App só com tema claro:** coloque `data-theme="light"` no `<html>`. Sem isso, as cores por função escurecem quando o sistema está no tema escuro.
+- **Parte da página:** `data-theme` também funciona em outro elemento. Dê a ele `color` e `background` próprios, porque a cor do texto herdada já vem calculada do tema de fora.
+- **Controles nativos:** cada tema define `color-scheme`, então campos e barras de rolagem do navegador acompanham.
+- **Personalização:** as cores por função apontam para as de base. Mudar `--atom-color-blue-600` no `:root` muda também `--atom-color-primary` no tema claro. Para mudar uma cor por função nos dois temas, redefina-a no `:root`, depois de importar o CSS.
+
+Nos componentes, use as cores por função. As de base não mudam com o tema.
 
 ## Nomes
 
 O formato é `--atom-<categoria>-<variação>`, em inglês e minúsculas.
 
-- **Cor:** família e tom, de 50 (mais claro) a 950 (mais escuro). São cores de base, sem função definida. Os nomes por função, como fundo e texto, chegam com os temas, na tarefa 2.2.
+- **Cor:** família e tom, de 50 (mais claro) a 950 (mais escuro). São cores de base, sem função definida.
+- **Cor por função:** o papel da cor, como `text` ou `surface`. `on-primary` é o que fica sobre `primary`.
 - **Espaço:** o número vezes 0,25rem. `--atom-space-4` é 1rem.
 - **Demais escalas:** `xs` a `3xl`, ou uma palavra que descreve o uso.
 
 ## Como mudar um token
 
-Edite o JSON em `src/`, atualize a tabela abaixo e rode, na raiz:
+Edite o JSON em `src/`, atualize a tabela correspondente abaixo e rode, na raiz:
 
 ```bash
 pnpm --filter @alisondelvechio/atom-ui-tokens run test
 ```
 
-O teste falha se a tabela e os valores gerados divergirem. Em cores, `components` vai de 0 a 1 e `hex` repete a mesma cor; o teste também confere se os dois batem. Renomear ou remover um token quebra quem o usa.
+Cada cor por função precisa estar em `src/theme/light.json` e em `src/theme/dark.json`, sempre apontando para uma cor de base.
+
+O teste falha se as tabelas e os valores gerados divergirem, ou se um par de cores ficar abaixo do contraste AA. Em cores, `components` vai de 0 a 1 e `hex` repete a mesma cor; o teste também confere se os dois batem. Renomear ou remover um token quebra quem o usa.
 
 ## Referência
 
-### Cor
+### Cor por função
+
+Os valores são tons da tabela de cores de base: `gray-900` é `--atom-color-gray-900`.
+
+| Token | Claro | Escuro | Uso |
+|---|---|---|---|
+| `--atom-color-background` | `white` | `gray-950` | Fundo da página |
+| `--atom-color-surface` | `white` | `gray-900` | Cartões, campos e diálogos |
+| `--atom-color-surface-muted` | `gray-100` | `gray-800` | Cabeçalhos, itens com o mouse em cima e controles desabilitados |
+| `--atom-color-text` | `gray-900` | `gray-50` | Texto principal e ícones |
+| `--atom-color-text-muted` | `gray-600` | `gray-400` | Ajuda, placeholder e texto desabilitado |
+| `--atom-color-border` | `gray-300` | `gray-700` | Divisórias decorativas; clara demais para contornar um controle |
+| `--atom-color-border-strong` | `gray-500` | `gray-400` | Contorno de controles, como campos |
+| `--atom-color-focus-ring` | `blue-600` | `blue-400` | Contorno de foco do teclado |
+| `--atom-color-primary` | `blue-600` | `blue-400` | Ação principal e estado selecionado |
+| `--atom-color-primary-hover` | `blue-700` | `blue-300` | Ação principal com o mouse em cima |
+| `--atom-color-on-primary` | `white` | `gray-950` | Texto e ícones sobre a ação principal |
+| `--atom-color-secondary` | `gray-600` | `gray-300` | Ação secundária |
+| `--atom-color-secondary-hover` | `gray-700` | `gray-200` | Ação secundária com o mouse em cima |
+| `--atom-color-on-secondary` | `white` | `gray-950` | Texto e ícones sobre a ação secundária |
+| `--atom-color-success-surface` | `green-50` | `green-950` | Fundo de mensagem de sucesso |
+| `--atom-color-success-text` | `green-800` | `green-200` | Texto de mensagem de sucesso |
+| `--atom-color-success-border` | `green-700` | `green-400` | Contorno e ícone de mensagem de sucesso |
+| `--atom-color-error-surface` | `red-50` | `red-950` | Fundo de mensagem de erro |
+| `--atom-color-error-text` | `red-800` | `red-200` | Texto de mensagem de erro |
+| `--atom-color-error-border` | `red-700` | `red-400` | Contorno e ícone de mensagem de erro |
+| `--atom-color-warning-surface` | `yellow-50` | `yellow-950` | Fundo de mensagem de aviso |
+| `--atom-color-warning-text` | `yellow-800` | `yellow-200` | Texto de mensagem de aviso |
+| `--atom-color-warning-border` | `yellow-700` | `yellow-400` | Contorno e ícone de mensagem de aviso |
+| `--atom-color-info-surface` | `blue-50` | `blue-950` | Fundo de mensagem de informação |
+| `--atom-color-info-text` | `blue-800` | `blue-200` | Texto de mensagem de informação |
+| `--atom-color-info-border` | `blue-700` | `blue-400` | Contorno e ícone de mensagem de informação |
+
+O teste em `test/themes.spec.ts` confere estes pares nos dois temas, com os mínimos da WCAG 2.2 AA:
+
+- **4,5:1:** `text` e `text-muted` sobre `background`, `surface` e `surface-muted`; `on-primary` e `on-secondary` sobre a cor correspondente, também com o mouse em cima; o texto de cada mensagem sobre o fundo dela e os três fundos neutros; `text` sobre o fundo de cada mensagem.
+- **3:1:** `border-strong`, `primary` e `secondary` sobre os três fundos neutros; `focus-ring` e o contorno de cada mensagem sobre os três fundos neutros e o fundo da mensagem.
+
+`border` fica de fora por ser só decorativa.
+
+### Cor de base
 
 | Token | Valor |
 |---|---|
@@ -183,4 +244,4 @@ O teste falha se a tabela e os valores gerados divergirem. Em cores, `components
 O Style Dictionary ainda não cobre toda a versão 2025.10 do DTCG. Este pacote usa cor, dimensão, duração, família e peso de fonte, número, curva de animação e sombra, conferidos no CSS gerado. Ficaram de fora:
 
 - Tokens compostos de tipografia, borda e transição: use os tokens simples.
-- Arquivos `resolver` do DTCG, para temas: a forma de gerar os temas é assunto da tarefa 2.2.
+- Arquivos `resolver` do DTCG: os temas ficam em `src/theme/`, um arquivo por tema, e o formato do CSS está em `style-dictionary.config.mjs`.
