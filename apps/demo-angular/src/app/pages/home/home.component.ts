@@ -30,7 +30,7 @@ export class HomeComponent {
   loaderCode = `import { defineCustomElements } from '@alisondelvechio/atom-ui/loader';
   defineCustomElements();`;
 
-  monorepoInstall = `"@alisondelvechio/atom-ui": "file:../atom-ui"`;
+  monorepoInstall = `"@alisondelvechio/atom-ui": "workspace:*"`;
 
   copy(content: string) {
     navigator.clipboard.writeText(content).then(() => {

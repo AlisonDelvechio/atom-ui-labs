@@ -10,7 +10,7 @@ Status: ⬜ a fazer, 🟡 em andamento, ✅ concluída.
 |---|---|---|---|
 | 0.1 | Corrigir o pacote ([PR 1](https://github.com/AlisonDelvechio/atom-ui-labs/pull/1)) | Instala com `npm pack` em um projeto vazio, com tipos | ✅ |
 | 0.2 | Limpar o repositório e criar o CI ([PR 2](https://github.com/AlisonDelvechio/atom-ui-labs/pull/2)) | `node_modules` e build fora do Git; workflow compila e testa | ✅ |
-| 0.3 | Registrar plano, regras e decisões | `CLAUDE.md`, este arquivo e `docs/decisions/` na `main` | 🟡 |
+| 0.3 | Registrar plano, regras e decisões | `CLAUDE.md`, este arquivo e `docs/decisions/` na `main` | ✅ |
 
 ## Fase 1: monorepo
 
@@ -18,7 +18,7 @@ Nenhuma mudança visual ou de API. Os componentes e testes atuais continuam func
 
 | # | Tarefa | Aceite | Status |
 |---|---|---|---|
-| 1.1 | Migrar para pnpm workspaces: `atom-ui/` vira `packages/core` e `demo-app-angular/` vira `apps/demo-angular` | Um `pnpm install` na raiz; build e os 10 testes passam; CI e Netlify ajustados no mesmo PR; prévia do Netlify abre | ⬜ |
+| 1.1 | Migrar para pnpm workspaces: `atom-ui/` vira `packages/core` e `demo-app-angular/` vira `apps/demo-angular` | Um `pnpm install` na raiz; build e os 10 testes passam; CI e Netlify ajustados no mesmo PR; prévia do Netlify abre | 🟡 |
 | 1.2 | Atualizar o Stencil para a 4.45 | Build, testes e demo passam sem mudar a API | ⬜ |
 | 1.3 | Migrar os testes para `@stencil/vitest` e Playwright | Cada verificação atual tem equivalente; Jest e Puppeteer removidos; CI roda os dois | ⬜ |
 | 1.4 | Ligar TypeScript strict, ESLint e Prettier | Sem erros nos três; CI falha se algum quebrar; dependências novas justificadas no PR | ⬜ |

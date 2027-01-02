@@ -12,19 +12,19 @@ Clone o repositório monorepo:
 
 ```bash
 git clone https://github.com/AlisonDelvechio/atom-ui-labs.git
-cd atom-ui-labs/atom-ui
+cd atom-ui-labs
 ```
 
-Instale as dependências:
+Instale as dependências de todos os pacotes. É preciso ter Node 22.13 ou superior e [pnpm](https://pnpm.io/pt/installation):
 
 ```bash
-npm install
+pnpm install
 ```
 
-Inicie o ambiente de desenvolvimento:
+Inicie o ambiente de desenvolvimento da biblioteca:
 
 ```bash
-npm start
+pnpm start
 ```
 
 ---
@@ -63,13 +63,13 @@ npm start
 
 ## ⚙️ Build
 
-Para gerar a versão distribuível:
+Para compilar a biblioteca e a demo:
 
 ```bash
-npm run build
+pnpm build
 ```
 
-Os arquivos serão gerados em `dist/`.
+Os arquivos da biblioteca são gerados em `packages/core/dist/`.
 
 ---
 
@@ -78,16 +78,17 @@ Os arquivos serão gerados em `dist/`.
 O pacote se chama `@alisondelvechio/atom-ui` e ainda não está publicado no npm. O nome `atom-ui` no registro público pertence a outra biblioteca, então **não** use `npm install atom-ui`. Por enquanto, gere o arquivo do pacote:
 
 ```bash
-cd atom-ui-labs/atom-ui
-npm install
-npm run build
-npm pack
+cd atom-ui-labs
+pnpm install
+pnpm --filter @alisondelvechio/atom-ui run build
+cd packages/core
+pnpm pack
 ```
 
 E instale no outro projeto, ajustando o caminho:
 
 ```bash
-npm install ../atom-ui-labs/atom-ui/alisondelvechio-atom-ui-0.0.1.tgz
+npm install ../atom-ui-labs/packages/core/alisondelvechio-atom-ui-0.0.1.tgz
 ```
 
 Registre todos os componentes na entrada da aplicação (por exemplo, `main.ts`):
@@ -107,10 +108,11 @@ import '@alisondelvechio/atom-ui/atom-button';
 
 ## 🌍 Deploy com Netlify
 
-No projeto `demo-app-angular`, configure:
+O site é a demo em `apps/demo-angular`, e a configuração fica no `netlify.toml`:
 
-- **Build command**: definido em `netlify.toml`, que compila a biblioteca `atom-ui` antes da demo
+- **Build command**: compila a biblioteca antes da demo
 - **Publish directory**: `dist/demo-app-angular/browser`
+- O site é gerado de novo quando muda a demo, algo em `packages/` ou a configuração do monorepo
 - Arquivo `_redirects` incluso para SPA
 
 ---

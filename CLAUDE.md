@@ -4,15 +4,18 @@ Design system em Stencil, usado como portfólio e no app Semana em Jogo (Vue 3, 
 
 ## Comandos
 
-Estado atual, antes da fase 1. Atualize esta seção no mesmo PR que mudar a estrutura.
+Monorepo com pnpm workspaces: a biblioteca fica em `packages/core` e a demo em `apps/demo-angular`. Rode tudo na raiz. Atualize esta seção no mesmo PR que mudar a estrutura.
 
-| Onde | Comando | O que faz |
-|---|---|---|
-| `atom-ui/` | `npm ci` | Instala as dependências |
-| `atom-ui/` | `npm run build` | Gera `dist/` e `loader/`, que não são versionados |
-| `atom-ui/` | `npm start` | Servidor de desenvolvimento |
-| `atom-ui/` | `npm test` | Testes unitários e E2E |
-| `demo-app-angular/` | `npm ci && npm run build` | Compila a demo; exige o build de `atom-ui/` antes |
+| Comando | O que faz |
+|---|---|
+| `pnpm install` | Instala as dependências de todos os pacotes |
+| `pnpm build` | Compila a biblioteca e depois a demo; `dist/` e `loader/` não são versionados |
+| `pnpm start` | Servidor de desenvolvimento da biblioteca |
+| `pnpm start:demo` | Servidor da demo; exige o build da biblioteca antes |
+| `pnpm test` | Testes unitários e E2E da biblioteca |
+| `pnpm --filter <pacote> run <script>` | Roda um script em um só pacote |
+
+Não use `npm install`: o único lockfile é o `pnpm-lock.yaml`. Dependência com script de instalação precisa ser liberada ou recusada em `allowBuilds`, no `pnpm-workspace.yaml`.
 
 Ainda não há lint (tarefa 1.4). Node 22 no CI.
 
