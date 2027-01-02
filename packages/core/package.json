@@ -35,7 +35,7 @@
   "repository": {
     "type": "git",
     "url": "git+https://github.com/AlisonDelvechio/atom-ui-labs.git",
-    "directory": "atom-ui"
+    "directory": "packages/core"
   },
   "files": [
     "dist/",

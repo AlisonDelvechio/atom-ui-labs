@@ -1,0 +1,13 @@
+packages:
+  - packages/*
+  - apps/*
+
+# pnpm blocks dependency install scripts unless they are listed here.
+allowBuilds:
+  # Downloads the Chrome used by the E2E tests.
+  puppeteer: true
+  # These ship prebuilt binaries, so their scripts are not needed.
+  '@parcel/watcher': false
+  esbuild: false
+  lmdb: false
+  msgpackr-extract: false
